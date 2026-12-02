@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="校园科技节活动现场">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#314448"/><stop offset="1" stop-color="#151e21"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".3" r=".7">
+      <stop offset="0" stop-color="#e6e1c7" stop-opacity=".8"/><stop offset="1" stop-color="#d1c8a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcb39e"/><stop offset="1" stop-color="#514f46"/>
+    </linearGradient>
+    <linearGradient id="robot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6e3d7"/><stop offset=".6" stop-color="#8f9893"/><stop offset="1" stop-color="#4a5350"/>
+    </linearGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="s"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <ellipse cx="470" cy="130" rx="420" ry="250" fill="url(#lamp)"/>
+  <rect x="0" y="374" width="900" height="186" fill="url(#table)"/>
+  <path d="M0 374 H900 V404 H0Z" fill="#ded4bd" opacity=".35"/>
+  <g opacity=".3" stroke="#aab7b4">
+    <path d="M0 80 H900 M0 210 H900 M0 330 H900"/>
+    <path d="M100 0 V380 M330 0 V380 M650 0 V380 M820 0 V380"/>
+  </g>
+
+  <g opacity=".8" filter="url(#b)">
+    <circle cx="168" cy="202" r="36" fill="#202b2c"/>
+    <path d="M122 255 q45-47 91 0 l18 121 h-127Z" fill="#293638"/>
+    <circle cx="735" cy="212" r="33" fill="#202b2c"/>
+    <path d="M692 260 q43-43 86 0 l16 116 h-118Z" fill="#293638"/>
+  </g>
+  <g opacity=".92">
+    <circle cx="250" cy="175" r="28" fill="#4a4034"/>
+    <path d="M211 220 q39-42 79-2 l17 131 h-112Z" fill="#d8d7ce"/>
+    <path d="M217 252 l-60 65 M283 251 l48 69" stroke="#b7aa95" stroke-width="8" stroke-linecap="round"/>
+    <path d="M280 235 l48 20" stroke="#b7aa95" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#3c3a31">
+      <circle cx="243" cy="172" r="2.6"/><circle cx="260" cy="172" r="2.6"/>
+      <path d="M248 186 q6 4 12 0" fill="none" stroke="#3c3a31" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g>
+    <ellipse cx="548" cy="390" rx="164" ry="26" fill="#0e1415" opacity=".64" filter="url(#s)"/>
+    <rect x="462" y="286" width="172" height="106" rx="8" fill="#242f30"/>
+    <rect x="481" y="301" width="134" height="66" fill="#4d6163"/>
+    <g fill="#d5d1bf" font-family="Microsoft YaHei, sans-serif">
+      <text x="506" y="331" font-size="12" opacity=".75">LINJIANG NO.1</text>
+      <text x="521" y="354" font-size="20" letter-spacing="3">机 器 人</text>
+    </g>
+    <g fill="#222c2d">
+      <rect x="493" y="381" width="21" height="34" rx="4"/>
+      <rect x="583" y="381" width="21" height="34" rx="4"/>
+    </g>
+    <g>
+      <rect x="605" y="324" width="108" height="14" fill="#5f594a"/>
+      <path d="M625 324 q20-68 65-66" stroke="#77715f" stroke-width="11" fill="none"/>
+      <rect x="678" y="230" width="47" height="33" rx="4" fill="url(#robot)"/>
+      <circle cx="701" cy="247" r="8" fill="#1b2628"/>
+      <circle cx="701" cy="247" r="3" fill="#c6623c"/>
+      <path d="M701 230 v-12" stroke="#8b8776" stroke-width="3"/>
+      <circle cx="701" cy="214" r="4" fill="#d1bf98"/>
+    </g>
+    <g fill="#c9bfa7" font-family="Microsoft YaHei, sans-serif">
+      <text x="468" y="438" font-size="16" letter-spacing="2">第十九届校园科技节</text>
+      <text x="470" y="462" font-size="10" opacity=".55" letter-spacing="3">THE 19TH CAMPUS SCIENCE FESTIVAL</text>
+    </g>
+  </g>
+
+  <g fill="#cbbf9e" opacity=".55">
+    <rect x="50" y="414" width="64" height="84" fill="#8f8979"/>
+    <rect x="58" y="400" width="48" height="14" fill="#a29b87"/>
+    <text x="64" y="462" font-family="SimSun, serif" font-size="11">科技</text>
+  </g>
+  <rect width="900" height="560" filter="url(#grain)" opacity=".14" style="mix-blend-mode:overlay"/>
+  <ellipse cx="450" cy="280" rx="510" ry="310" fill="none" stroke="#0b0f10" stroke-width="110" opacity=".3"/>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="晚自习教室监控画面">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26312c"/><stop offset=".5" stop-color="#131917"/><stop offset="1" stop-color="#070909"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a33"/><stop offset="1" stop-color="#0e211d"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262723"/><stop offset="1" stop-color="#0a0b09"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f0f3d8" stop-opacity=".52"/><stop offset=".35" stop-color="#c6cfb2" stop-opacity=".12"/><stop offset="1" stop-color="#c6cfb2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8eafb3" stop-opacity=".21"/><stop offset="1" stop-color="#223c42" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bab3a1"/><stop offset=".55" stop-color="#8e8878"/><stop offset="1" stop-color="#5c584d"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="4" seed="13"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <g id="desk-unit">
+      <path d="M-88 0 H88 L78 18 H-80Z" fill="#5f5746"/>
+      <path d="M-84 18 H84 V28 H-84Z" fill="#332f27"/>
+      <path d="M-68 28 V96 M67 28 V96" stroke="#27251f" stroke-width="8"/>
+      <path d="M-45 9 h31 l-2 6 h-29Z" fill="#8f866f" opacity=".55"/>
+      <path d="M9 6 h33 v6 h-33Z" fill="#4e4f43" opacity=".7"/>
+      <path d="M-71 46 H70" stroke="#1a1b18" stroke-width="2" opacity=".6"/>
+    </g>
+    <g id="student-back">
+      <path d="M-43 35 q6-66 43-68 q41 3 47 68 l8 61 h-109Z" fill="#0a0c0b"/>
+      <circle cx="0" cy="-30" r="35" fill="#080a09"/>
+      <path d="M-35 -33 q5-40 35-39 q31 1 37 39 q-20-15-37-14 q-19 0-35 14Z" fill="#020303"/>
+      <path d="M-23 -14 q23-11 47 0" stroke="#252621" stroke-width="1.6" opacity=".3" fill="none"/>
+    </g>
+    <g id="student-face">
+      <path d="M-43 35 q6-66 43-68 q41 3 47 68 l8 61 h-109Z" fill="#0a0c0b"/>
+      <path d="M-29 -19 q-1-45 29-45 q31 0 31 47 q0 47-31 53 q-31-5-29-55Z" fill="url(#skin)" filter="url(#soft)"/>
+      <path d="M-30 -27 q3-38 29-40 q30 0 34 41 q-15-15-32-14 q-18 0-31 13Z" fill="#090a08"/>
+      <g fill="#070807">
+        <ellipse cx="-12" cy="-15" rx="7.5" ry="10"/>
+        <ellipse cx="15" cy="-15" rx="7" ry="9"/>
+        <path d="M-8 17 q8 5 17 0 l-2 10 q-7 5-13 0Z"/>
+      </g>
+      <g fill="#ddd6c5" opacity=".22">
+        <circle cx="-13" cy="-17" r="1.7"/><circle cx="14" cy="-17" r="1.6"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#room)"/>
+
+  <g>
+    <path d="M0 0 H1600 V130 L1300 220 H300 L0 130Z" fill="#121815"/>
+    <path d="M299 220 H1301 L1378 269 H222Z" fill="#202923"/>
+    <rect x="356" y="110" width="888" height="358" rx="3" fill="#292e28"/>
+    <rect x="377" y="127" width="846" height="320" fill="url(#board)"/>
+    <g stroke="#a4b4a3" fill="none" opacity=".28" stroke-width="2">
+      <path d="M438 192 q122-25 231 1 q83-21 153 4"/>
+      <path d="M451 231 q199-23 362-1"/>
+      <path d="M922 192 q92-17 187 4"/>
+      <path d="M934 233 q70-14 151 0"/>
+      <path d="M613 273 h218 M613 300 h159 M944 270 h99"/>
+      <path d="M636 329 q42 26 85 0 M882 313 q30 30 55 0"/>
+    </g>
+    <g fill="#c7d2bf" font-family="Microsoft YaHei, sans-serif" opacity=".46">
+      <text x="434" y="169" font-size="14">距2020年高考还有 264 天</text>
+      <text x="1288" y="260" font-size="17" text-anchor="end">高三（3）班</text>
+      <text x="1288" y="281" font-size="10" text-anchor="end" opacity=".62">2019.09.17</text>
+    </g>
+    <g>
+      <rect x="147" y="168" width="153" height="314" fill="#0d1415" stroke="#38423d" stroke-width="3"/>
+      <rect x="1300" y="168" width="153" height="314" fill="#0d1415" stroke="#38423d" stroke-width="3"/>
+      <g stroke="#3b4641" stroke-width="4">
+        <path d="M147 272 H300 M147 376 H300 M1300 272 H1453 M1300 376 H1453"/>
+        <path d="M225 168 V482 M1377 168 V482"/>
+      </g>
+      <ellipse cx="224" cy="270" rx="100" ry="150" fill="url(#night)"/>
+      <ellipse cx="1377" cy="270" rx="100" ry="150" fill="url(#night)"/>
+      <g fill="#a4b5ae" opacity=".12">
+        <circle cx="198" cy="322" r="24" filter="url(#blur)"/><path d="M178 342 q20-20 42 0 l8 38 h-59Z"/>
+      </g>
+    </g>
+    <g>
+      <rect x="354" y="479" width="892" height="13" fill="#4b4e43"/>
+      <rect x="879" y="491" width="142" height="94" fill="#1a231f" filter="url(#blur2)"/>
+      <rect x="875" y="489" width="150" height="11" fill="#cdbfa2"/>
+      <rect x="912" y="516" width="76" height="43" fill="#d0d8c5" opacity=".23"/>
+      <text x="950" y="544" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#dfe7d1" opacity=".5">17:41</text>
+    </g>
+  </g>
+
+  <g>
+    <g transform="translate(802 101)">
+      <rect x="-76" y="-6" width="152" height="12" rx="3" fill="#eef2d7" opacity=".72"/>
+      <ellipse cx="0" cy="0" rx="270" ry="100" fill="url(#lamp)" opacity=".45" filter="url(#glow)"/>
+    </g>
+    <g transform="translate(430 94)">
+      <rect x="-48" y="-5" width="96" height="9" rx="2" fill="#d4dcc4" opacity=".45"/>
+      <ellipse cx="0" cy="0" rx="180" ry="70" fill="url(#lamp)" opacity=".25" filter="url(#glow)"/>
+    </g>
+    <g transform="translate(1170 94)">
+      <rect x="-48" y="-5" width="96" height="9" rx="2" fill="#d4dcc4" opacity=".4"/>
+      <ellipse cx="0" cy="0" rx="180" ry="70" fill="url(#lamp)" opacity=".2" filter="url(#glow)"/>
+    </g>
+  </g>
+
+  <g opacity=".8">
+    <circle cx="1548" cy="580" r="34" fill="#7c1f20" opacity=".5" filter="url(#blur)"/>
+    <rect x="1528" y="558" width="40" height="21" rx="2" fill="#a83935" opacity=".48"/>
+    <text x="1548" y="573" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="9" fill="#f0d7c3" opacity=".75">安全出口</text>
+  </g>
+
+  <g>
+    <path d="M0 473 H1600 V900 H0Z" fill="url(#floor)"/>
+    <g stroke="#596055" stroke-width="2" opacity=".17">
+      <path d="M0 517 H1600 M0 575 H1600 M0 648 H1600 M0 748 H1600"/>
+      <path d="M378 488 L216 900 M618 488 L544 900 M980 488 L1050 900 M1226 488 L1390 900"/>
+    </g>
+
+    <g transform="translate(800 500) scale(.58)" opacity=".86">
+      <g transform="translate(-395 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -8)"/></g>
+      <g transform="translate(-132 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -4)"/></g>
+      <g transform="translate(132 0)"><use href="#desk-unit"/><use href="#student-back"/></g>
+      <g transform="translate(395 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -6)"/></g>
+    </g>
+    <g transform="translate(800 598) scale(.82)">
+      <g transform="translate(-527 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -16)"/></g>
+      <g transform="translate(-176 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -12)"/></g>
+      <g transform="translate(176 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -14)"/></g>
+      <g transform="translate(527 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -17)"/></g>
+    </g>
+    <g transform="translate(800 746) scale(1.18)">
+      <g transform="translate(-580 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -30)"/></g>
+      <g transform="translate(-194 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -25)"/></g>
+      <g transform="translate(194 0)"><use href="#desk-unit"/><use href="#student-face" transform="translate(0 -30)"/></g>
+      <g transform="translate(580 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -36)"/></g>
+    </g>
+    <g transform="translate(800 940) scale(1.85)">
+      <g transform="translate(-467 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -45)"/></g>
+      <g transform="translate(467 0)"><use href="#desk-unit"/><use href="#student-back" transform="translate(0 -43)"/></g>
+    </g>
+  </g>
+
+  <g opacity=".8">
+    <path d="M1179 653 q5-58 35-63 q29 5 35 63 l6 64 h-82Z" fill="#0a0c0b"/>
+    <circle cx="1214" cy="617" r="31" fill="#0a0b0a"/>
+    <path d="M1183 613 q5-36 31-35 q28 1 31 35 q-17-13-32-12 q-17 0-30 12Z" fill="#020303"/>
+  </g>
+
+  <rect width="1600" height="900" fill="#101611" opacity=".1"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".19" style="mix-blend-mode:screen"/>
+  <ellipse cx="800" cy="450" rx="1000" ry="600" fill="none" stroke="#000" stroke-width="300" opacity=".35"/>
+  <path d="M0 0 H1600 V900 H0Z" fill="none" stroke="#000" stroke-width="60" opacity=".28"/>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="教学楼四层走廊监控画面">
+  <defs>
+    <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151a18"/><stop offset=".55" stop-color="#2e3632"/><stop offset="1" stop-color="#202722"/>
+    </linearGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#141a17"/><stop offset="1" stop-color="#48534b"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b554d"/><stop offset="1" stop-color="#161b18"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c332e"/><stop offset="1" stop-color="#0b0d0c"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d332e"/><stop offset="1" stop-color="#141815"/>
+    </linearGradient>
+    <radialGradient id="lightGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8efd9" stop-opacity=".7"/><stop offset=".25" stop-color="#c1cbb8" stop-opacity=".25"/><stop offset="1" stop-color="#c1cbb8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="farLight" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9db7a4" stop-opacity=".42"/><stop offset="1" stop-color="#9db7a4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="s"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="4" seed="41"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".3" stop-color="#000" stop-opacity=".05"/><stop offset=".75" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#0b0e0c"/>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#ceiling)"/>
+
+  <g>
+    <path d="M0 675 L398 332 L398 260 L0 0Z" fill="url(#wallL)"/>
+    <path d="M1200 675 L802 332 L802 260 L1200 0Z" fill="url(#wallR)"/>
+    <path d="M0 0 L398 260 H802 L1200 0Z" fill="url(#ceiling)"/>
+    <path d="M0 675 L398 332 H802 L1200 675Z" fill="url(#floor)"/>
+    <path d="M0 675 L398 332 L398 372 L156 675Z" fill="#161c18"/>
+    <path d="M1200 675 L802 332 L802 372 L1044 675Z" fill="#161c18"/>
+    <path d="M0 0 L398 260 L398 304 L0 142Z" fill="#171c19"/>
+    <path d="M1200 0 L802 260 L802 304 L1200 142Z" fill="#171c19"/>
+    <path d="M398 260 H802 V332 H398Z" fill="#1d2621"/>
+    <path d="M398 332 H802 V372 H398Z" fill="#0f1411"/>
+    <path d="M376 372 h448 v303 H376Z" fill="#0d110e" opacity=".3"/>
+  </g>
+
+  <g opacity=".62" stroke="#788177" stroke-width="1.5">
+    <path d="M0 143 L398 304 M0 286 L398 316"/>
+    <path d="M1200 143 L802 304 M1200 286 L802 316"/>
+    <path d="M0 580 L398 356 M1200 580 L802 356"/>
+  </g>
+
+  <g>
+    <g fill="url(#door)" stroke="#596159" stroke-width="1.5" opacity=".94">
+      <path d="M83 243 L235 297 L235 509 L83 612Z"/>
+      <path d="M1090 250 L963 298 L963 497 L1090 604Z"/>
+      <path d="M259 324 L348 349 L348 427 L259 462Z"/>
+      <path d="M928 333 L855 351 L855 423 L928 451Z"/>
+    </g>
+    <g stroke="#151a16" stroke-width="2" opacity=".5">
+      <path d="M103 271 L217 311 M103 335 L217 365 M103 400 L217 435 M103 464 L217 505"/>
+      <path d="M1076 278 L978 313 M1076 338 L978 365 M1076 400 L978 425 M1076 460 L978 490"/>
+    </g>
+    <g fill="#9fa593" opacity=".55">
+      <rect x="204" y="382" width="7" height="23" rx="2"/>
+      <rect x="979" y="384" width="7" height="22" rx="2"/>
+      <rect x="329" y="386" width="5" height="14" rx="2"/>
+      <rect x="862" y="389" width="5" height="14" rx="2"/>
+    </g>
+    <g font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#6e776c" opacity=".55">
+      <text x="107" y="265" transform="rotate(21 107 265)">教 室</text>
+      <text x="1076" y="272" transform="rotate(-18 1076 272)">办 公 室</text>
+    </g>
+  </g>
+
+  <g>
+    <g transform="translate(600 53)">
+      <rect x="-76" y="-7" width="152" height="14" rx="3" fill="#dde5d2" opacity=".68"/>
+      <rect x="-82" y="-10" width="164" height="20" rx="3" fill="#c6d1bc" opacity=".16" filter="url(#blur)"/>
+    </g>
+    <ellipse cx="600" cy="56" rx="360" ry="168" fill="url(#lightGlow)" opacity=".45" filter="url(#glow)"/>
+    <g transform="translate(600 170)">
+      <rect x="-38" y="-4" width="76" height="8" rx="2" fill="#c6d0bb" opacity=".28"/>
+      <ellipse cx="0" cy="0" rx="160" ry="70" fill="url(#lightGlow)" opacity=".22" filter="url(#glow)"/>
+    </g>
+    <ellipse cx="600" cy="312" rx="240" ry="130" fill="url(#farLight)" opacity=".5" filter="url(#glow)"/>
+    <g>
+      <rect x="506" y="287" width="188" height="26" fill="#c9d4c0" opacity=".17"/>
+      <rect x="518" y="291" width="164" height="10" fill="#e2ead6" opacity=".23"/>
+    </g>
+  </g>
+
+  <g opacity=".85">
+    <path d="M0 520 Q280 485 520 487 T1200 522 V675 H0Z" fill="#0b0e0c" opacity=".46"/>
+    <g fill="none" stroke="#667167" stroke-width="2" opacity=".2">
+      <path d="M0 574 Q243 494 480 498 T1200 565"/>
+      <path d="M0 625 Q261 512 494 520 T1200 604"/>
+      <path d="M220 675 Q350 486 500 450 M880 675 Q790 500 700 455"/>
+    </g>
+    <g opacity=".35" fill="#a7b4a0">
+      <rect x="472" y="358" width="26" height="56" filter="url(#s)"/>
+      <rect x="702" y="362" width="26" height="50" filter="url(#s)"/>
+    </g>
+  </g>
+
+  <g>
+    <ellipse cx="600" cy="433" rx="46" ry="13" fill="#020304" opacity=".8" filter="url(#blur)"/>
+    <g fill="#030504">
+      <circle cx="600" cy="327" r="21"/>
+      <path d="M573 353 q27-22 54 0 l13 76 h-81Z"/>
+      <path d="M581 425 l-9 48 M619 425 l10 48" stroke="#030504" stroke-width="13" stroke-linecap="round"/>
+      <path d="M578 367 l-35 52 M622 365 l38 50" stroke="#030504" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="600" cy="327" rx="29" ry="35" fill="#8f9c8d" opacity=".08" filter="url(#s)"/>
+    <g fill="#c4ccb9" opacity=".16">
+      <circle cx="592" cy="324" r="2.3"/><circle cx="609" cy="324" r="2.3"/>
+    </g>
+  </g>
+
+  <rect x="0" y="0" width="1200" height="675" fill="url(#vign)"/>
+  <g stroke="#000" stroke-width="1" opacity=".09">
+    <path d="M0 2 H1200 M0 8 H1200 M0 14 H1200 M0 20 H1200 M0 26 H1200"/>
+  </g>
+  <rect width="1200" height="675" filter="url(#grain)" opacity=".21" style="mix-blend-mode:screen"/>
+  <rect width="1200" height="675" fill="#91a89b" opacity=".06"/>
+</svg>

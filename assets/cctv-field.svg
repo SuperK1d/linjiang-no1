@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 563" width="1000" height="563" role="img" aria-label="夜间操场监控画面">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111719"/><stop offset=".55" stop-color="#1c2627"/><stop offset="1" stop-color="#29302c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#333832"/><stop offset="1" stop-color="#0c0e0c"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".2" r=".6">
+      <stop offset="0" stop-color="#b9c7b2" stop-opacity=".36"/><stop offset="1" stop-color="#b9c7b2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="31"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="563" fill="url(#sky)"/>
+  <ellipse cx="760" cy="150" rx="360" ry="250" fill="url(#lamp)"/>
+  <g opacity=".55">
+    <circle cx="786" cy="103" r="31" fill="#dfe4ce" opacity=".2" filter="url(#b)"/>
+    <rect x="782" y="111" width="8" height="130" fill="#404a43"/>
+    <circle cx="786" cy="247" r="11" fill="#aeb9a9" opacity=".25"/>
+  </g>
+  <path d="M0 298 H1000 V360 H0Z" fill="#262b27" opacity=".9"/>
+  <g fill="#0c1010" opacity=".8">
+    <path d="M0 205 q82-44 164-13 q51 13 125 2 q92-21 156 4 q104-31 204 8 q83 20 140 4 q111-19 211 3 v96 H0Z"/>
+    <rect x="658" y="223" width="224" height="78" fill="#121717"/>
+    <rect x="48" y="238" width="117" height="62" fill="#121717"/>
+  </g>
+  <g fill="#282f2b" opacity=".55">
+    <rect x="681" y="240" width="178" height="5"/>
+    <rect x="681" y="263" width="178" height="5"/>
+    <rect x="64" y="252" width="89" height="4"/>
+    <rect x="64" y="274" width="89" height="4"/>
+  </g>
+  <path d="M0 342 Q260 310 490 331 T1000 346 V563 H0Z" fill="url(#ground)"/>
+  <g fill="none" stroke="#6b7065" stroke-width="2" opacity=".22">
+    <path d="M-30 417 Q260 353 1010 383"/>
+    <path d="M-40 466 Q280 393 1030 421"/>
+    <path d="M-70 538 Q290 438 1040 453"/>
+    <path d="M134 563 Q340 430 620 376"/>
+    <path d="M690 563 Q780 430 916 395"/>
+  </g>
+  <g>
+    <ellipse cx="490" cy="432" rx="260" ry="34" fill="#101411" opacity=".7" filter="url(#s)"/>
+    <g fill="#090c0b">
+      <g transform="translate(324 370)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 32 h-24Z"/><path d="M-5 39 l-2 18 M5 39 l2 18" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(365 365)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 34 h-24Z"/><path d="M-5 41 l-3 19 M5 41 l3 19" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(407 362)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 34 h-24Z"/><path d="M-4 41 l-2 20 M5 41 l2 20" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(449 361)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 36 h-24Z"/><path d="M-5 43 l-3 20 M5 43 l3 20" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(491 361)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 35 h-24Z"/><path d="M-4 42 l-2 20 M5 42 l2 20" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(533 362)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 35 h-24Z"/><path d="M-5 42 l-3 20 M5 42 l3 20" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(576 365)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 33 h-24Z"/><path d="M-5 40 l-3 19 M5 40 l3 19" stroke="#090c0b" stroke-width="4"/>
+      </g>
+      <g transform="translate(617 370)">
+        <circle r="7"/><path d="M-9 8 q9-7 18 0 l3 31 h-24Z"/><path d="M-5 38 l-2 18 M5 38 l2 18" stroke="#090c0b" stroke-width="4"/>
+      </g>
+    </g>
+    <g fill="#0d1110" opacity=".85">
+      <g transform="translate(390 346)"><circle r="6"/><path d="M-8 7 q8-6 16 0 l3 30 h-22Z"/></g>
+      <g transform="translate(560 348)"><circle r="6"/><path d="M-8 7 q8-6 16 0 l3 29 h-22Z"/></g>
+    </g>
+  </g>
+  <g opacity=".4" fill="#e3e6d6">
+    <circle cx="139" cy="80" r="1"/><circle cx="247" cy="129" r="1.4"/><circle cx="386" cy="55" r="1"/><circle cx="684" cy="42" r="1.3"/><circle cx="880" cy="178" r="1"/>
+  </g>
+  <rect width="1000" height="563" fill="#8aa19a" opacity=".06"/>
+  <rect width="1000" height="563" filter="url(#grain)" opacity=".2" style="mix-blend-mode:overlay"/>
+  <ellipse cx="500" cy="281" rx="610" ry="380" fill="none" stroke="#030504" stroke-width="160" opacity=".42"/>
+</svg>

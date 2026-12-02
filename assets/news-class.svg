@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="高三年级教室">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b9380"/><stop offset=".5" stop-color="#756f61"/><stop offset="1" stop-color="#45433b"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27483e"/><stop offset="1" stop-color="#132b26"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f5a4e"/><stop offset="1" stop-color="#262723"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4a081"/><stop offset="1" stop-color="#625642"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2d8"/><stop offset="1" stop-color="#c1b896"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="23"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" fill="url(#room)"/>
+  <path d="M0 0 L900 0 L900 390 L0 460Z" fill="#857e6d" opacity=".38"/>
+
+  <g opacity=".95">
+    <rect x="84" y="54" width="732" height="238" rx="4" fill="#3e3d35"/>
+    <rect x="99" y="67" width="702" height="206" fill="url(#board)"/>
+    <g fill="none" stroke="#b7c4b2" stroke-width="2" opacity=".44">
+      <path d="M142 107 q82-19 146 2 q47-22 83 6"/>
+      <path d="M163 148 q130-21 303-1"/>
+      <path d="M573 109 q76-18 155 6"/>
+      <path d="M588 151 q62-15 128 0"/>
+      <path d="M273 173 h175 M273 202 h141 M273 231 h194"/>
+      <circle cx="634" cy="193" r="33"/>
+      <path d="M634 193 L626 177 M634 193 L660 193"/>
+    </g>
+    <g font-family="Microsoft YaHei, sans-serif" fill="#d7dfce" opacity=".64">
+      <text x="141" y="91" font-size="11">距2020年高考还有264天</text>
+      <text x="128" y="257" font-size="10">高三（3）班</text>
+    </g>
+    <rect x="75" y="42" width="750" height="17" fill="#c3b89d"/>
+    <g fill="#f2ead0">
+      <rect x="286" y="17" width="132" height="10" rx="3" opacity=".9"/>
+      <rect x="512" y="17" width="132" height="10" rx="3" opacity=".9"/>
+    </g>
+    <ellipse cx="352" cy="21" rx="96" ry="22" fill="#f6f0d3" opacity=".24" filter="url(#glow)"/>
+    <ellipse cx="578" cy="21" rx="96" ry="22" fill="#f6f0d3" opacity=".2" filter="url(#glow)"/>
+  </g>
+
+  <g>
+    <rect x="72" y="298" width="756" height="13" fill="#c2b597" opacity=".7"/>
+    <path d="M0 449 Q260 390 460 406 T900 438 V560 H0Z" fill="url(#floor)"/>
+    <g stroke="#77705f" stroke-width="1" opacity=".36">
+      <path d="M0 474 H900 M0 507 H900 M0 542 H900"/>
+      <path d="M170 404 L46 560 M370 405 L300 560 M540 408 L580 560 M726 423 L808 560"/>
+    </g>
+  </g>
+
+  <g>
+    <g fill="#24241f" opacity=".94">
+      <path d="M124 348 q11-41 40-43 q31 2 40 43 l12 71 h-100Z"/>
+      <circle cx="165" cy="318" r="27"/>
+      <path d="M270 348 q9-40 37-41 q30 1 39 41 l12 71 h-96Z"/>
+      <circle cx="309" cy="320" r="26"/>
+      <path d="M408 351 q10-41 38-42 q30 1 39 42 l11 70 h-96Z"/>
+      <circle cx="447" cy="323" r="26"/>
+      <path d="M544 353 q10-40 37-41 q30 1 39 41 l11 69 h-95Z"/>
+      <circle cx="581" cy="326" r="25"/>
+      <path d="M675 355 q10-38 36-39 q29 1 37 39 l10 66 h-91Z"/>
+      <circle cx="710" cy="329" r="24"/>
+    </g>
+    <g fill="#d9d4c6" opacity=".16">
+      <path d="M143 360 q21-16 44-2 l6 39 h-54Z"/>
+      <path d="M288 362 q19-15 42-2 l5 38 h-50Z"/>
+      <path d="M426 365 q19-15 41-1 l5 36 h-49Z"/>
+      <path d="M560 367 q18-14 40-2 l4 35 h-48Z"/>
+    </g>
+    <g>
+      <path d="M94 438 H810 L870 500 H38Z" fill="#2c2b25" opacity=".38"/>
+      <path d="M90 423 H798" stroke="#9e8c6e" stroke-width="12"/>
+      <path d="M113 430 V540 M266 427 V540 M423 425 V540 M579 426 V540 M732 428 V540" stroke="#574a38" stroke-width="7" opacity=".8"/>
+      <path d="M90 479 H798" stroke="#7c6a51" stroke-width="3" opacity=".7"/>
+    </g>
+    <g fill="#181814" opacity=".92">
+      <path d="M92 421 q10-34 31-34 q22 0 31 34Z"/><path d="M257 419 q10-34 31-34 q22 0 31 34Z"/>
+      <path d="M413 417 q10-33 31-33 q22 0 31 33Z"/><path d="M567 418 q10-33 31-33 q22 0 31 33Z"/>
+      <path d="M721 420 q10-33 31-33 q22 0 31 33Z"/>
+    </g>
+  </g>
+
+  <g opacity=".72">
+    <rect x="788" y="104" width="74" height="188" fill="#4e5c5b"/>
+    <path d="M788 104 L862 86 V274 L788 292Z" fill="#6c7974" opacity=".6"/>
+    <g stroke="#26312f" stroke-width="3">
+      <path d="M788 150 H862 M788 207 H862"/>
+    </g>
+    <path d="M862 86 v188" stroke="#b0a889" stroke-width="4"/>
+    <g fill="#d6c9a2" opacity=".16">
+      <circle cx="824" cy="166" r="20"/><circle cx="842" cy="248" r="12"/>
+    </g>
+  </g>
+
+  <rect x="0" y="0" width="900" height="560" fill="#273024" opacity=".16"/>
+  <rect x="0" y="0" width="900" height="560" filter="url(#grain)" opacity=".13" style="mix-blend-mode:overlay"/>
+  <ellipse cx="450" cy="280" rx="520" ry="320" fill="none" stroke="#12120e" stroke-width="120" opacity=".3"/>
+</svg>
