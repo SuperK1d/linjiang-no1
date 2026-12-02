@@ -10,7 +10,13 @@
 
 ## 开始游戏
 
-**方法一：直接打开**
+**在线游玩（GitHub Pages）**
+
+<https://superk1d.github.io/linjiang-no1/>
+
+手机、平板和其他电脑都可以直接打开。
+
+**方法一：直接打开本机文件**
 
 双击 `index.html`。推荐使用 Chrome 或 Edge。
 
