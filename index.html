@@ -11,17 +11,14 @@
 </head>
 <body class="is-locked">
 
-  <!-- ============ 入场页 ============ -->
   <section class="entry-screen" id="entryScreen" aria-label="浏览提示">
     <div class="entry-grain" aria-hidden="true"></div>
     <div class="entry-corner entry-corner--lt" aria-hidden="true"></div>
     <div class="entry-corner entry-corner--rb" aria-hidden="true"></div>
-
     <div class="entry-topline">
       <span>临江市第一中学 · 校园网站数字存档</span>
       <span class="entry-topline__right">ARCHIVE NO. LJYZ—2019—0917</span>
     </div>
-
     <div class="entry-center">
       <div class="entry-crest" aria-hidden="true">
         <svg viewBox="0 0 120 120">
@@ -33,174 +30,81 @@
           <path d="M60 27v9M52 32l8-5 8 5" fill="none" stroke="#f1e4cd" stroke-width="1.4"/>
           <text x="60" y="67" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="27" fill="#f6ebd8" letter-spacing="1">一中</text>
           <text x="60" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.6" fill="#f0e2cb" letter-spacing="2.1">1954</text>
-          <path d="M31 60q-9-12 0-22M89 60q9-12 0-22" fill="none" stroke="#e6d5ba" stroke-width=".8" opacity=".5"/>
         </svg>
       </div>
-
       <p class="entry-overline">LINJIANG NO.1 SENIOR HIGH SCHOOL</p>
       <h1 class="entry-title">临江市第一中学</h1>
       <p class="entry-subtitle">校园网站 · 历史存档</p>
       <div class="entry-rule"><i></i><span>厚德博学　笃行致远</span><i></i></div>
-
       <div class="entry-card">
-        <div class="entry-card__row">
-          <span>存档编号</span><b>LJYZ-2019-0917</b>
-        </div>
-        <div class="entry-card__row">
-          <span>最后更新</span><b>2019-09-17　17:41:09</b>
-        </div>
-        <div class="entry-card__row">
-          <span>存档范围</span><b>首页 / 新闻 / 公告 / 校园影像 / 校史</b>
-        </div>
+        <div class="entry-card__row"><span>存档编号</span><b>LJYZ-2019-0917</b></div>
+        <div class="entry-card__row"><span>最后更新</span><b>2019-09-17　17:41:09</b></div>
+        <div class="entry-card__row"><span>存档范围</span><b>首页 / 新闻 / 公告 / 校园影像 / 校史</b></div>
       </div>
-
       <div class="entry-actions">
-        <button class="entry-btn entry-btn--primary" id="enterSound" type="button">
-          <span>进入网站</span>
-          <small>建议佩戴耳机</small>
-        </button>
+        <button class="entry-btn entry-btn--primary" id="enterSound" type="button"><span>进入网站</span><small>建议佩戴耳机</small></button>
         <button class="entry-btn entry-btn--quiet" id="enterMute" type="button">静音浏览</button>
       </div>
-
-      <p class="entry-disclaimer">
-        本作品为虚构恐怖游戏，包含突然声响、闪烁画面与心理恐怖内容。<br>
-        建议在明亮环境中浏览；未成年人请在监护人陪同下体验。
-      </p>
+      <p class="entry-disclaimer">本作品为虚构恐怖游戏，包含突然惊吓、闪烁画面、心理恐怖，以及校园心理压力、自伤与死亡暗示。<br>建议在明亮环境中佩戴耳机浏览。未成年人请在监护人陪同下体验。</p>
     </div>
-
-    <div class="entry-footer">
-      <span>建议使用 IE8 及以上版本浏览器 · 分辨率 1024×768 以上</span>
-      <span>临江市第一中学 版权所有 © 1954—2019</span>
-    </div>
+    <div class="entry-footer"><span>建议使用 IE8 及以上版本浏览器 · 分辨率 1024×768 以上</span><span>临江市第一中学 版权所有 © 1954—2019</span></div>
     <div class="entry-secret" aria-hidden="true">您是本网站第 <span>0041</span> 位访客</div>
   </section>
 
-  <!-- ============ 主站 ============ -->
   <div class="site-root" id="siteRoot" aria-hidden="true" inert>
-
     <div class="fx" aria-hidden="true">
-      <div class="fx-grain" id="fxGrain"></div>
-      <div class="fx-vignette" id="fxVignette"></div>
-      <div class="fx-scanlines" id="fxScanlines"></div>
-      <div class="fx-flash" id="fxFlash"></div>
+      <div class="fx-grain" id="fxGrain"></div><div class="fx-vignette" id="fxVignette"></div><div class="fx-scanlines" id="fxScanlines"></div><div class="fx-flash" id="fxFlash"></div>
     </div>
-
     <a class="skip-link" href="#home">跳至主要内容</a>
 
-    <!-- 悬浮幽灵导航（后段出现） -->
     <div class="ghost-nav" id="ghostBar" aria-hidden="true">
-      <div class="ghost-nav__brand">
-        <span class="ghost-seal">一</span>
-        <span class="ghost-school">临江市第一中学</span>
-      </div>
-      <div class="ghost-nav__location">
-        <span class="ghost-home">首页</span>
-        <span class="ghost-slash">/</span>
-        <span id="ghostSection">学校概况</span>
-      </div>
-      <div class="ghost-nav__clock" id="ghostClock">
-        <span>2019-09-17</span>
-        <span class="ghost-clock__time">17:41:09</span>
-      </div>
+      <div class="ghost-nav__brand"><span class="ghost-seal">一</span><span class="ghost-school">临江市第一中学</span></div>
+      <div class="ghost-nav__location"><span class="ghost-home">首页</span><span class="ghost-slash">/</span><span id="ghostSection">学校概况</span></div>
+      <div class="ghost-nav__clock" id="ghostClock"><span>2019-09-17</span><span class="ghost-clock__time">17:41:09</span></div>
     </div>
 
-    <!-- 声音 / 返回顶部 -->
     <div class="site-tools" id="siteTools">
       <button class="tool-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="开启声音">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path class="speaker-body" d="M4 9v6h4l5 4V5L8 9H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <path class="speaker-wave" d="M16 8.5c1.2 1.3 1.8 2.3 1.8 3.5s-.6 2.2-1.8 3.5M18.7 6c2 1.8 2.8 3.8 2.8 6s-.9 4.2-2.8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker-body" d="M4 9v6h4l5 4V5L8 9H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="speaker-wave" d="M16 8.5c1.2 1.3 1.8 2.3 1.8 3.5s-.6 2.2-1.8 3.5M18.7 6c2 1.8 2.8 3.8 2.8 6s-.9 4.2-2.8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         <span id="soundLabel">声音：关</span>
       </button>
-      <a class="tool-btn tool-btn--top" id="backTop" href="#home" aria-label="返回顶部">
-        <span class="top-arrow">↑</span>
-        <span id="backTopLabel">返回顶部</span>
-      </a>
+      <a class="tool-btn tool-btn--top" id="backTop" href="#home" aria-label="返回顶部"><span class="top-arrow">↑</span><span id="backTopLabel">返回顶部</span></a>
     </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">
-      <span class="toast-icon">i</span>
-      <span class="toast-text" id="toastText"></span>
-      <button class="toast-close" id="toastClose" aria-label="关闭提示" type="button">×</button>
-    </div>
-
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">i</span><span class="toast-text" id="toastText"></span><button class="toast-close" id="toastClose" aria-label="关闭提示" type="button">×</button></div>
     <div class="read-progress" id="readProgress" aria-hidden="true"><span></span></div>
 
-    <!-- 顶部归档条 -->
     <div class="archive-strip">
       <div class="wrap archive-strip__inner">
-        <p class="archive-strip__left">
-          <span class="archive-dot"></span>
-          临江市第一中学校园网站 <em>历史存档</em>
-        </p>
-        <p class="archive-strip__right">
-          <span>快照生成于 <time datetime="2019-09-17T17:41:09+08:00">2019-09-17 17:41:09</time></span>
-          <span class="archive-sep">/</span>
-          <a href="#home" data-dead="无障碍版">无障碍浏览</a>
-          <span class="archive-sep">/</span>
-          <a href="#home" data-dead="长者版">长者版</a>
-        </p>
+        <p class="archive-strip__left"><span class="archive-dot"></span>临江市第一中学校园网站 <em>历史存档</em></p>
+        <p class="archive-strip__right"><span>快照生成于 <time datetime="2019-09-17T17:41:09+08:00">2019-09-17 17:41:09</time></span><span class="archive-sep">/</span><a href="#home" data-dead="无障碍版">无障碍浏览</a><span class="archive-sep">/</span><a href="#home" data-dead="长者版">长者版</a></p>
       </div>
     </div>
 
-    <!-- 站头 -->
     <header class="masthead" id="siteHeader">
       <div class="wrap masthead__inner">
         <a class="brand" href="#home" aria-label="临江市第一中学首页">
           <span class="brand__crest" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="49" fill="#9d2429"/>
-              <circle cx="50" cy="50" r="43.5" fill="none" stroke="#f1e5d1" stroke-width="1" opacity=".82"/>
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#f1e5d1" stroke-width=".5" opacity=".38"/>
-              <text x="50" y="57" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="22" fill="#f7ead5" letter-spacing="0">一中</text>
-              <text x="50" y="71" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.6" letter-spacing="1.7" fill="#f2e4cd">1954</text>
-            </svg>
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#9d2429"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#f1e5d1" stroke-width="1" opacity=".82"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f1e5d1" stroke-width=".5" opacity=".38"/><text x="50" y="57" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="22" fill="#f7ead5">一中</text><text x="50" y="71" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.6" letter-spacing="1.7" fill="#f2e4cd">1954</text></svg>
           </span>
-          <span class="brand__words">
-            <strong>临江市第一中学</strong>
-            <em>LINJIANG NO.1 SENIOR HIGH SCHOOL</em>
-            <small>厚德博学　笃行致远</small>
-          </span>
+          <span class="brand__words"><strong>临江市第一中学</strong><em>LINJIANG NO.1 SENIOR HIGH SCHOOL</em><small>厚德博学　笃行致远</small></span>
         </a>
-
         <div class="masthead__side">
-          <div class="site-meta">
-            <span id="headerDate">2019年9月17日 星期二</span>
-            <span class="meta-sep"></span>
-            <span id="headerTime">17:41</span>
-            <span class="weather" id="weatherText"><i class="weather-icon">☁</i> 临江 多云 17℃</span>
-          </div>
+          <div class="site-meta"><span id="headerDate">2019年9月17日 星期二</span><span class="meta-sep"></span><span id="headerTime">17:41</span><span class="weather" id="weatherText"><i class="weather-icon">☁</i> 临江 多云 17℃</span></div>
           <div class="masthead__tools">
-            <form class="search-box" id="searchForm" role="search">
-              <label class="visually-hidden" for="searchInput">搜索校园网站</label>
-              <input id="searchInput" name="q" type="search" placeholder="搜索校园网站…" autocomplete="off">
-              <button type="submit" aria-label="搜索">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.4 15.4 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </button>
-            </form>
-            <div class="utility-links">
-              <a href="#home" data-dead="用户登录">用户登录</a>
-              <span>|</span>
-              <a href="#home" data-dead="内部办公">内部办公</a>
-              <span>|</span>
-              <a href="#home" data-dead="English">English</a>
-            </div>
+            <form class="search-box" id="searchForm" role="search"><label class="visually-hidden" for="searchInput">搜索校园网站</label><input id="searchInput" name="q" type="search" placeholder="搜索校园网站…" autocomplete="off"><button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.4 15.4 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></form>
+            <div class="utility-links"><a href="#home" data-dead="用户登录">用户登录</a><span>|</span><a href="#home" data-dead="内部办公">内部办公</a><span>|</span><a href="#home" data-dead="English">English</a></div>
           </div>
         </div>
       </div>
-
       <nav class="main-nav" aria-label="主导航">
         <div class="wrap main-nav__inner">
           <ul>
             <li><a href="#home" class="is-active">首页</a></li>
-            <li><a href="#history">学校概况</a></li>
+            <li><a href="#history" id="navAbout">学校概况</a></li>
             <li><a href="#news" id="navNews">校园新闻</a></li>
             <li><a href="#notices" id="navNotices">通知公告</a></li>
-            <li><a href="#history">教学科研</a></li>
-            <li><a href="#news">德育天地</a></li>
-            <li><a href="#campus" id="navCampus">校园风光</a></li>
-            <li><a href="#notices">招生招聘</a></li>
+            <li><a href="#campus" id="navCampus">校园影像</a></li>
             <li><a href="#homeFooter" id="navContact">联系我们</a></li>
           </ul>
           <p class="nav-countdown"><span id="examCountdown">264</span> 天后高考</p>
@@ -209,15 +113,9 @@
     </header>
 
     <main id="main">
-
-      <!-- ============ 首页 ============ -->
       <section class="hero" id="home" data-section="home" data-label="首页">
-        <div class="hero__media">
-          <img src="assets/campus-gate.svg" alt="临江市第一中学校门" draggable="false">
-        </div>
-        <div class="hero__wash" aria-hidden="true"></div>
-        <div class="hero__grid" aria-hidden="true"></div>
-
+        <div class="hero__media"><img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室" draggable="false"></div>
+        <div class="hero__wash" aria-hidden="true"></div><div class="hero__grid" aria-hidden="true"></div>
         <div class="wrap hero__content">
           <p class="hero__eyebrow"><span>全国文明校园</span><span>省级示范性普通高中</span></p>
           <h1 class="hero__title">临江市第一中学</h1>
@@ -225,989 +123,367 @@
           <p class="hero__sub">创建于 1954 年　六十五载薪火相传</p>
           <a class="hero__link" href="#homeNews">了解一中 <span>→</span></a>
         </div>
-
         <div class="hero__date-card" aria-label="今日校园">
-          <div class="date-card__top">
-            <span>2019 / 09</span>
-            <span id="heroWeekday">星期二</span>
-          </div>
+          <div class="date-card__top"><span>2019 / 09</span><span id="heroWeekday">星期二</span></div>
           <strong>17</strong>
-          <div class="date-card__bottom">
-            <span>临江 · 多云</span>
-            <span>17℃</span>
-          </div>
+          <div class="date-card__bottom"><span>临江 · 多云</span><span>17℃</span></div>
           <div class="date-card__line"></div>
           <p>距 2020 年高考<br><b id="heroCountdown">264</b> 天</p>
         </div>
-
-        <div class="hero__caption">
-          <span class="hero__caption-line"></span>
-          <p>校园正门 / 摄于 2019 年 9 月</p>
-        </div>
-        <a href="#homeNews" class="hero__scroll" aria-label="向下滚动">
-          <span>向下滚动 浏览校园</span>
-          <i></i>
-        </a>
+        <div class="hero__caption"><span class="hero__caption-line"></span><p>高三（2）班教室 / 摄于 2019 年 9 月 17 日 17:41</p></div>
+        <a href="#homeNews" class="hero__scroll" aria-label="向下滚动"><span>向下滚动 浏览校园</span><i></i></a>
       </section>
 
-      <!-- 滚动快讯 -->
       <div class="breaking-bar">
         <div class="wrap breaking-bar__inner">
           <div class="breaking-label">校园快讯</div>
-          <div class="ticker">
-            <div class="ticker__track">
-              <a href="#news">我校举行2019年秋季应急疏散演练</a><span>·</span>
-              <a href="#news">金秋启航，逐梦一中——2019年秋季开学典礼举行</a><span>·</span>
-              <a href="#notices">关于2019年国庆节放假安排的通知</a><span>·</span>
-              <a href="#news">第41届田径运动会精彩瞬间</a><span>·</span>
-              <a href="#notices">关于四号教学楼临时停电的情况说明</a><span>·</span>
-              <a href="#news" aria-hidden="true">我校举行2019年秋季应急疏散演练</a><span aria-hidden="true">·</span>
-              <a href="#news" aria-hidden="true">金秋启航，逐梦一中——2019年秋季开学典礼举行</a><span aria-hidden="true">·</span>
-              <a href="#notices" aria-hidden="true">关于2019年国庆节放假安排的通知</a><span aria-hidden="true">·</span>
-            </div>
-          </div>
+          <div class="ticker"><div class="ticker__track">
+            <a href="#news">高三（2）班获评本月“零抬头示范班”</a><span>·</span>
+            <a href="#news">我校开展“高效晚自习”专项观摩活动</a><span>·</span>
+            <a href="#notices">关于开展“课堂抬头率”专项治理的通知</a><span>·</span>
+            <a href="#news">高三年级心理委员培训会顺利举行</a><span>·</span>
+            <a href="#notices">关于调整高三年级晚自习时间的通知</a><span>·</span>
+          </div></div>
           <a href="#notices" class="breaking-more">更多 &gt;</a>
         </div>
       </div>
 
-      <!-- 快捷入口 -->
       <section class="quick-links" aria-label="校园服务快捷入口">
         <div class="wrap quick-links__inner">
-          <a class="quick-link" href="#home" data-dead="智慧校园">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="18" y="4" width="10" height="10" rx="1.5"/><rect x="4" y="18" width="10" height="10" rx="1.5"/><rect x="18" y="18" width="10" height="10" rx="1.5"/></svg>
-            </span>
-            <span>智慧校园</span>
-          </a>
-          <a class="quick-link" href="#home" data-dead="成绩查询">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l5 5v19H7Z"/><path d="M20 4v6h5M11 15h10M11 20h10M11 25h6"/></svg>
-            </span>
-            <span>成绩查询</span>
-          </a>
-          <a class="quick-link" href="#home" data-dead="校园邮箱">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="1.5"/><path d="m5 9 11 9L27 9"/></svg>
-            </span>
-            <span>校园邮箱</span>
-          </a>
-          <a class="quick-link" href="#notices">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v16H14l-6 4v-4H5Z"/><path d="M11 12h11M11 17h8"/></svg>
-            </span>
-            <span>校长信箱</span>
-          </a>
-          <a class="quick-link" href="#campus">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c4 0 7 2.7 7 6.5 0 4.6-7 13-7 13s-7-8.4-7-13C9 7.7 12 5 16 5Z"/><circle cx="16" cy="11.5" r="2.5"/></svg>
-            </span>
-            <span>校园地图</span>
-          </a>
-          <a class="quick-link" href="#home" data-dead="电子图书馆">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h8c2 0 4 1.6 4 3.5V26c0-2-2-3.5-4-3.5H4ZM28 7h-8c-2 0-4 1.6-4 3.5V26c0-2 2-3.5 4-3.5h8Z"/></svg>
-            </span>
-            <span>电子图书馆</span>
-          </a>
-          <a class="quick-link" href="#history">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="4.5"/><path d="M7 27c0-5 4-9 9-9s9 4 9 9"/><path d="M22 6c3 0 5 2 5 4.5S25 16 22 16"/></svg>
-            </span>
-            <span>校友之家</span>
-          </a>
-          <a class="quick-link" href="#home" data-dead="内部办公">
-            <span class="quick-link__icon">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="17" rx="1.5"/><path d="M12 10V6h8v4M4 17h24M14 17v4h4v-4"/></svg>
-            </span>
-            <span>内部办公</span>
-          </a>
+          <a class="quick-link" href="#home" data-dead="智慧校园"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="18" y="4" width="10" height="10" rx="1.5"/><rect x="4" y="18" width="10" height="10" rx="1.5"/><rect x="18" y="18" width="10" height="10" rx="1.5"/></svg></span><span>智慧校园</span></a>
+          <a class="quick-link" href="#home" data-dead="成绩查询"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l5 5v19H7Z"/><path d="M20 4v6h5M11 15h10M11 20h10M11 25h6"/></svg></span><span>成绩查询</span></a>
+          <a class="quick-link" href="#home" data-dead="校园邮箱"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="1.5"/><path d="m5 9 11 9L27 9"/></svg></span><span>校园邮箱</span></a>
+          <a class="quick-link" href="#notices"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v16H14l-6 4v-4H5Z"/><path d="M11 12h11M11 17h8"/></svg></span><span>校长信箱</span></a>
+          <a class="quick-link" href="#history"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c4 0 7 2.7 7 6.5 0 4.6-7 13-7 13s-7-8.4-7-13C9 7.7 12 5 16 5Z"/><circle cx="16" cy="11.5" r="2.5"/></svg></span><span>校史档案</span></a>
+          <a class="quick-link" href="#home" data-dead="心理辅导"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h8c2 0 4 1.6 4 3.5V26c0-2-2-3.5-4-3.5H4ZM28 7h-8c-2 0-4 1.6-4 3.5V26c0-2 2-3.5 4-3.5h8Z"/></svg></span><span>心理辅导</span></a>
+          <a class="quick-link" href="#campus"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="4.5"/><path d="M7 27c0-5 4-9 9-9s9 4 9 9"/><path d="M22 6c3 0 5 2 5 4.5S25 16 22 16"/></svg></span><span>校园影像</span></a>
+          <a class="quick-link" href="#home" data-dead="内部办公"><span class="quick-link__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="17" rx="1.5"/><path d="M12 10V6h8v4M4 17h24M14 17v4h4v-4"/></svg></span><span>内部办公</span></a>
         </div>
       </section>
 
-      <!-- 首页新闻 / 公告 -->
       <section class="home-main wrap" id="homeNews">
         <div class="home-main__left">
-          <div class="section-head">
-            <div class="section-head__title">
-              <span class="section-mark"></span>
-              <h2>校园新闻</h2>
-              <em>CAMPUS NEWS</em>
-            </div>
-            <a href="#news" class="section-more">更多新闻 <span>→</span></a>
-          </div>
-
+          <div class="section-head"><div class="section-head__title"><span class="section-mark"></span><h2>校园新闻</h2><em>CAMPUS NEWS</em></div><a href="#news" class="section-more">更多新闻 <span>→</span></a></div>
           <article class="lead-story">
-            <a class="lead-story__media open-evidence" href="#news" data-evidence="ceremony">
-              <img src="assets/news-ceremony.svg" alt="开学典礼现场" draggable="false">
-              <span class="photo-chip">校园要闻</span>
-              <span class="media-zoom">查看大图</span>
-            </a>
-            <div class="lead-story__copy">
-              <time datetime="2019-09-02">2019-09-02</time>
-              <h3><a href="#news">金秋启航，逐梦一中——我校举行2019年秋季开学典礼</a></h3>
-              <p>九月的一中，秋意渐浓。全校师生齐聚启智礼堂，共同迎接新学年的到来。</p>
-            </div>
+            <a class="lead-story__media open-evidence" href="#news" data-evidence="classroom"><img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室" draggable="false"><span class="photo-chip">校园要闻</span><span class="media-zoom">查看大图</span></a>
+            <div class="lead-story__copy"><time datetime="2019-09-17">2019-09-17</time><h3><a href="#news">把未来写进低头的每一分钟——我校开展“高效晚自习”观摩活动</a></h3><p>9月17日，教务处走进高三（2）班。41名学生全程低头，课堂抬头率0.00%，获评“零抬头示范班”。</p></div>
           </article>
-
           <div class="news-pair">
-            <article class="news-mini">
-              <a class="news-mini__media open-evidence" href="#news" data-evidence="sports">
-                <img src="assets/news-sports.svg" alt="运动会赛场" draggable="false">
-              </a>
-              <div class="news-mini__copy">
-                <time datetime="2019-09-12">2019-09-12</time>
-                <h4><a href="#news">青春无畏，赛场飞扬——第41届田径运动会掠影</a></h4>
-                <p>奔跑、呐喊与掌声，构成了这个九月最明亮的记忆。</p>
-              </div>
-            </article>
-            <article class="news-mini">
-              <a class="news-mini__media open-evidence" href="#news" data-evidence="class">
-                <img src="assets/news-class.svg" alt="高三年级教室" draggable="false">
-              </a>
-              <div class="news-mini__copy">
-                <time datetime="2019-09-15">2019-09-15</time>
-                <h4><a href="#news">家校同心，共育未来——高三年级召开家长会</a></h4>
-                <p>同向而行，静待花开。三百余位家长走进校园，共话成长。</p>
-              </div>
-            </article>
+            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="corridor"><img src="assets/photos/corridor.jpg" alt="放学后的教学楼走廊" draggable="false"></a><div class="news-mini__copy"><time datetime="2019-09-17">2019-09-17</time><h4><a href="#news">零抬头，零分心：高三（2）班获评“专注之星”</a></h4><p>“抬起头，你看到的是别人；低下头，你看到的才是自己的路。”</p></div></article>
+            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="desks"><img src="assets/photos/desk-detail.jpg" alt="教室后排的课桌" draggable="false"></a><div class="news-mini__copy"><time datetime="2019-09-16">2019-09-16</time><h4><a href="#news">我校举行高三年级心理委员培训会</a></h4><p>学会倾听，学会关注身边的每一位同学。</p></div></article>
           </div>
         </div>
-
         <aside class="home-main__right">
-          <div class="section-head section-head--aside">
-            <div class="section-head__title">
-              <span class="section-mark"></span>
-              <h2>通知公告</h2>
-              <em>NOTICE</em>
-            </div>
-            <a href="#notices" class="section-more">更多 <span>→</span></a>
-          </div>
-
+          <div class="section-head section-head--aside"><div class="section-head__title"><span class="section-mark"></span><h2>通知公告</h2><em>NOTICE</em></div><a href="#notices" class="section-more">更多 <span>→</span></a></div>
           <ul class="notice-list">
-            <li>
-              <a href="#notices"><span class="notice-tag">置顶</span><span class="notice-title">关于2019年国庆节放假安排的通知</span><time datetime="2019-09-16">09-16</time></a>
-            </li>
-            <li>
-              <a href="#notices"><span class="notice-title">关于调整高三年级晚自习时间的通知</span><time datetime="2019-09-17">09-17</time></a>
-            </li>
-            <li>
-              <a href="#notices"><span class="notice-title">关于开展校园消防安全疏散演练的通知</span><time datetime="2019-09-15">09-15</time></a>
-            </li>
-            <li>
-              <a href="#notices"><span class="notice-title">2019年秋季国家助学金申报工作安排</span><time datetime="2019-09-12">09-12</time></a>
-            </li>
-            <li>
-              <a href="#notices"><span class="notice-title">关于四号教学楼临时停电的情况说明</span><time datetime="2019-09-17">09-17</time></a>
-            </li>
+            <li><a href="#notices"><span class="notice-tag">置顶</span><span class="notice-title">关于2019年国庆节放假安排的通知</span><time datetime="2019-09-16">09-16</time></a></li>
+            <li><a href="#notices"><span class="notice-title">关于开展“课堂抬头率”专项治理的通知</span><time datetime="2019-09-17">09-17</time></a></li>
+            <li><a href="#notices"><span class="notice-title">关于9月17日晚自习纪律检查结果的通报</span><time datetime="2019-09-17">09-17</time></a></li>
+            <li><a href="#notices"><span class="notice-title">关于网传我校学生意外情况的说明</span><time datetime="2019-09-17">09-17</time></a></li>
+            <li><a href="#notices"><span class="notice-title">关于调整高三年级晚自习时间的通知</span><time datetime="2019-09-17">09-17</time></a></li>
           </ul>
-
-          <a href="#notices" class="notice-bulletin">
-            <span class="notice-bulletin__label">校园网通知</span>
-            <p>9月17日 17:41—18:22，四号教学楼所在区域进行线路检修，期间监控信号中断。</p>
-            <time>2019-09-17 17:41</time>
-          </a>
-
-          <div class="school-contact-card">
-            <div class="school-contact-card__seal">校长信箱</div>
-            <p>您的声音，是一中前行的方向。</p>
-            <a href="#notices">我要写信 <span>→</span></a>
-          </div>
+          <a href="#notices" class="notice-bulletin"><span class="notice-bulletin__label">校园网通知</span><p>9月17日 17:41—18:30，校园网进行例行数据备份。备份期间，请保持页面开启。</p><time>2019-09-17 17:41</time></a>
+          <div class="school-contact-card"><div class="school-contact-card__seal">校长信箱</div><p>您的声音，是一中前行的方向。</p><a href="#notices">我要写信 <span>→</span></a></div>
         </aside>
       </section>
 
-      <!-- 数据 -->
       <section class="data-band" aria-label="学校概况数据">
         <div class="data-band__pattern" aria-hidden="true"></div>
         <div class="wrap data-band__inner">
-          <div class="data-band__intro">
-            <p class="kicker">LINJIANG NO.1 HIGH SCHOOL</p>
-            <h2>六十五载<br>春华秋实</h2>
-            <p>自1954年建校以来，临江一中始终与这座城市的晨昏相伴。</p>
-            <a href="#history">走进一中 <span>→</span></a>
-          </div>
+          <div class="data-band__intro"><p class="kicker">LINJIANG NO.1 HIGH SCHOOL</p><h2>六十五载<br>春华秋实</h2><p>自1954年建校以来，临江一中始终与这座城市的晨昏相伴。</p><a href="#history">走进一中 <span>→</span></a></div>
           <div class="data-band__stats">
-            <div class="stat">
-              <strong data-count="65">65</strong><span>年</span>
-              <p>建校历史</p>
-            </div>
-            <div class="stat">
-              <strong data-count="2037">2,037</strong><span>名</span>
-              <p>在校学生</p>
-            </div>
-            <div class="stat">
-              <strong data-count="186">186</strong><span>名</span>
-              <p>教职员工</p>
-            </div>
-            <div class="stat">
-              <strong data-count="41">41</strong><span>个</span>
-              <p>教学班</p>
-            </div>
+            <div class="stat"><strong data-count="65">65</strong><span>年</span><p>建校历史</p></div>
+            <div class="stat"><strong data-count="2037">2,037</strong><span>名</span><p>在校学生</p></div>
+            <div class="stat"><strong data-count="186">186</strong><span>名</span><p>教职员工</p></div>
+            <div class="stat stat--percent"><strong>0.00<span>%</span></strong><p>今日课堂抬头率</p></div>
           </div>
-          <div class="data-band__note">
-            <span>数据更新于 2019 年 9 月 1 日</span>
-            <span class="data-now">此刻在线 <b id="onlineCount">0</b> 人</span>
-          </div>
+          <div class="data-band__note"><span>数据更新于 2019 年 9 月 17 日 17:41</span><span class="data-now">此刻在线 <b id="onlineCount">0</b> 人</span></div>
         </div>
       </section>
 
-      <!-- 校园风景 -->
-      <section class="campus-teaser wrap" aria-label="魅力校园">
-        <div class="section-head">
-          <div class="section-head__title">
-            <span class="section-mark"></span>
-            <h2>魅力校园</h2>
-            <em>BEAUTIFUL CAMPUS</em>
-          </div>
-          <a href="#campus" class="section-more">校园风光 <span>→</span></a>
-        </div>
+      <section class="campus-teaser wrap" aria-label="安静的校园">
+        <div class="section-head"><div class="section-head__title"><span class="section-mark"></span><h2>安静的校园</h2><em>OUR CAMPUS</em></div><a href="#campus" class="section-more">校园影像 <span>→</span></a></div>
         <div class="campus-teaser__grid">
-          <a class="campus-thumb open-evidence" href="#campus" data-evidence="gate">
-            <img src="assets/campus-gate.svg" alt="校园正门" draggable="false">
-            <span>晨光里的校门</span>
-          </a>
-          <a class="campus-thumb open-evidence" href="#campus" data-evidence="sports">
-            <img src="assets/news-sports.svg" alt="校园操场" draggable="false">
-            <span>奔跑的九月</span>
-          </a>
-          <a class="campus-thumb open-evidence" href="#campus" data-evidence="science">
-            <img src="assets/news-science.svg" alt="校园科技节" draggable="false">
-            <span>科技节 · 少年与机器</span>
-          </a>
-          <a class="campus-thumb campus-thumb--dark open-evidence" href="#campus" data-evidence="corridor">
-            <img src="assets/cctv-corridor.svg" alt="夜色中的教学楼走廊" draggable="false">
-            <span>晚自习后的四号楼</span>
-          </a>
+          <a class="campus-thumb open-evidence" href="#campus" data-evidence="corridor"><img src="assets/photos/corridor.jpg" alt="放学后的教学楼走廊" draggable="false"><span>放学后的走廊</span></a>
+          <a class="campus-thumb open-evidence" href="#campus" data-evidence="classroom"><img src="assets/photos/hero-classroom.jpg" alt="空荡荡的教室" draggable="false"><span>高三（2）班的教室</span></a>
+          <a class="campus-thumb open-evidence" href="#campus" data-evidence="desks"><img src="assets/photos/desk-detail.jpg" alt="教室后排课桌" draggable="false"><span>最后一排的座位</span></a>
+          <a class="campus-thumb campus-thumb--dark open-evidence" href="#campus" data-evidence="cctv"><img src="assets/photos/hero-classroom.jpg" alt="傍晚的教室" draggable="false"><span>17:41 的晚自习</span></a>
         </div>
       </section>
 
-      <!-- 首页底部署名 -->
-      <div class="home-signature wrap">
-        <span class="home-signature__line"></span>
-        <p>临江市第一中学 · 校园网站</p>
-        <span class="home-signature__line"></span>
-      </div>
+      <div class="home-signature wrap"><span class="home-signature__line"></span><p>临江市第一中学 · 校园网站</p><span class="home-signature__line"></span></div>
 
       <footer class="site-footer" id="homeFooter">
         <div class="wrap site-footer__top">
-          <div class="footer-brand">
-            <span class="footer-crest" aria-hidden="true">一</span>
-            <div>
-              <strong>临江市第一中学</strong>
-              <p>LINJIANG NO.1 SENIOR HIGH SCHOOL</p>
-            </div>
-          </div>
-          <div class="footer-links">
-            <h3>快速链接</h3>
-            <div>
-              <a href="#history">学校概况</a>
-              <a href="#news">校园新闻</a>
-              <a href="#notices">通知公告</a>
-              <a href="#campus">校园风光</a>
-              <a href="#home" data-dead="招生专栏">招生专栏</a>
-              <a href="#home" data-dead="校长信箱">校长信箱</a>
-            </div>
-          </div>
-          <div class="footer-links">
-            <h3>联系我们</h3>
-            <ul class="footer-contact">
-              <li>地址：临江市青槐区青槐路 44 号</li>
-              <li>电话：0539-4417041</li>
-              <li>邮编：276041</li>
-              <li>邮箱：webmaster@linjiangyz.edu.cn</li>
-            </ul>
-          </div>
-          <div class="footer-qrs">
-            <div class="fake-qr">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <p>官方微信</p>
-          </div>
+          <div class="footer-brand"><span class="footer-crest" aria-hidden="true">一</span><div><strong>临江市第一中学</strong><p>LINJIANG NO.1 SENIOR HIGH SCHOOL</p></div></div>
+          <div class="footer-links"><h3>快速链接</h3><div><a href="#history">学校概况</a><a href="#news">校园新闻</a><a href="#notices">通知公告</a><a href="#campus">校园影像</a><a href="#home" data-dead="招生专栏">招生专栏</a><a href="#home" data-dead="校长信箱">校长信箱</a></div></div>
+          <div class="footer-links"><h3>联系我们</h3><ul class="footer-contact"><li>地址：临江市青槐区青槐路 44 号</li><li>电话：0539-4417041</li><li>邮编：276041</li><li>邮箱：webmaster@linjiangyz.edu.cn</li></ul></div>
+          <div class="footer-qrs"><div class="fake-qr" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>官方微信</p></div>
         </div>
-        <div class="wrap site-footer__middle">
-          <p>临江市第一中学主办 · 临江市教育局主管</p>
-          <p>技术支持：临江一中信息技术社团</p>
-          <p class="footer-record">备案号：临ICP备19540441号-1　公安机关备案号：临公网安备 41050202000117号</p>
-        </div>
-        <div class="site-footer__bottom">
-          <div class="wrap">
-            <p>版权所有 © 1954—2019 临江市第一中学　未经授权禁止转载、摘编、复制或建立镜像</p>
-            <p class="footer-view">
-              <span>本站访问量：<b id="visitorCount">40572</b></span>
-              <span>今日访问：<b>1</b></span>
-              <span>在线人数：<b id="footerOnline">0</b></span>
-            </p>
-          </div>
-        </div>
-        <p class="footer-whisper" aria-hidden="true">本站最后一位访客，在 17:41 之后再也没有离开。</p>
+        <div class="wrap site-footer__middle"><p>临江市第一中学主办 · 临江市教育局主管</p><p>技术支持：临江一中信息技术社团</p><p class="footer-record">备案号：临ICP备19540441号-1　公安机关备案号：临公网安备 41050202000117号</p></div>
+        <div class="site-footer__bottom"><div class="wrap"><p>版权所有 © 1954—2019 临江市第一中学　未经授权禁止转载、摘编、复制或建立镜像</p><p class="footer-view"><span>本站访问量：<b id="visitorCount">40572</b></span><span>今日访问：<b>1</b></span><span>在线人数：<b id="footerOnline">0</b></span></p></div></div>
+        <p class="footer-whisper" aria-hidden="true">本站最后更新于 2019 年 9 月 17 日 17:41。请保持低头。</p>
       </footer>
 
-      <!-- 页面折叠处 -->
-      <div class="fold-mark" aria-hidden="true">
-        <span></span>
-        <p>以下内容不在首页导航范围内</p>
-        <span></span>
-      </div>
+      <div class="fold-mark" aria-hidden="true"><span></span><p>以下页面来自校园网站历史存档</p><span></span></div>
 
-      <!-- ============ 校园新闻页 ============ -->
-      <section class="page-section page-news" id="news" data-section="news" data-label="校园旧闻">
+      <section class="page-section page-news" id="news" data-section="news" data-label="校园新闻">
         <div class="page-banner">
-          <div class="page-banner__bg">
-            <img src="assets/news-ceremony.svg" alt="" draggable="false">
-          </div>
+          <div class="page-banner__bg"><img src="assets/photos/corridor.jpg" alt="" draggable="false"></div>
           <div class="wrap page-banner__inner">
-            <nav class="breadcrumb" aria-label="面包屑">
-              <a href="#home">首页</a><span>&gt;</span><span>校园新闻</span><span class="crumb-extra">&gt; 2019-09-17</span>
-            </nav>
-            <div class="page-banner__title">
-              <p>SCHOOL NEWS</p>
-              <h2 id="newsPageTitle">校园新闻</h2>
-            </div>
+            <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>校园新闻</span><span class="crumb-extra">&gt; 2019-09-17</span></nav>
+            <div class="page-banner__title"><p>SCHOOL NEWS</p><h2 id="newsPageTitle">校园新闻</h2></div>
             <p class="page-banner__note">记录校园每一天 · 传播一中好声音</p>
           </div>
         </div>
-
         <div class="wrap page-body">
           <div class="article-layout">
             <article class="article-main">
               <header class="article-header">
                 <span class="article-kicker">校园要闻</span>
-                <h1>我校举行2019年秋季应急疏散演练</h1>
-                <div class="article-meta">
-                  <span>发布：校长办公室</span>
-                  <span>2019-09-17</span>
-                  <span>阅读：<b data-article-read>2036</b></span>
-                  <span class="article-source">来源：校园电视台</span>
-                </div>
+                <h1>把未来写进低头的每一分钟——我校开展“高效晚自习”观摩活动</h1>
+                <div class="article-meta"><span>发布：教务处</span><span>2019-09-17</span><span>阅读：<b data-article-read>2037</b></span><span class="article-source">来源：校园电视台</span></div>
               </header>
-
               <figure class="article-figure">
-                <button class="article-photo open-evidence" type="button" data-evidence="evacuation" aria-label="查看疏散演练大图">
-                  <img src="assets/news-class.svg" alt="学生在教室内进行疏散演练" draggable="false" id="newsArticleImage">
-                  <span class="photo-chip">演练现场</span>
-                  <span class="media-zoom">点击查看大图</span>
-                </button>
-                <figcaption>各班学生在班主任引导下有序撤离 / 校园电视台 摄</figcaption>
+                <button class="article-photo open-evidence" type="button" data-evidence="classroom" aria-label="查看课堂照片大图"><img src="assets/photos/hero-classroom.jpg" alt="高三（2）班晚自习现场" draggable="false" id="newsArticleImage"><span class="photo-chip">晚自习现场</span><span class="media-zoom">点击查看大图</span></button>
+                <figcaption id="articlePhotoCaption">高三（2）班晚自习现场 / 校园电视台 摄</figcaption>
               </figure>
-
               <div class="article-copy" id="articleCopy">
-                <p>为进一步增强全校师生的安全防范意识，提高应对突发事件的处置能力，9月17日下午，我校组织全体师生开展应急疏散演练。副校长、各部门负责人及全体班主任参加本次演练。</p>
-                <p>下午17时41分，警报声响起，各班学生在班主任的引导下，按照预定路线迅速、有序地撤离教学楼，并在操场指定区域集合。整个过程紧张有序，达到了预期效果。</p>
-                <p>经清点，全校应到 <b>2,037</b> 人，实到 <b data-article-read>2036</b> 人。演练用时 <b>4分11秒</b>。未到场的1名同学已由班主任电话联系，确认安全。</p>
-                <blockquote>“安全无小事，防患于未然。学校将持续把安全教育贯穿于日常教育教学之中，为每一位学生的健康成长保驾护航。”<cite>——分管安全副校长</cite></blockquote>
-                <p class="article-state">疏散演练结束后，各班有序返回教室，校园恢复正常教学秩序。</p>
-                <p class="article-tail" id="articleTail">【后续】截至发稿时，未到达集合点的1名学生已返回班级。请广大师生不必惊慌。</p>
-                <div class="article-correction" id="articleCorrection" hidden>
-                  <span>更正</span>
-                  <p>经核实，该同学从未离开教室。上述“已返回班级”表述有误，特此更正。</p>
-                </div>
+                <p>为进一步提升晚自习效率，营造安静、专注的学习氛围，9月17日下午，我校组织各年级组长开展“高效晚自习”观摩活动。</p>
+                <p>17时41分，高三（2）班教室内，41名学生全部保持低头书写姿势，没有一人抬头张望。经检查，该班课堂抬头率为 <b>0.00%</b>，获评本月“零抬头示范班”。</p>
+                <p>班主任王老师介绍，班级有一个约定：晚自习时“不抬头、不回头、不看向别人”。“每个人都要对自己的效率负责，也要对班集体负责。”</p>
+                <blockquote>“抬起头，你看到的是别人；低下头，你看到的才是自己的路。”<cite>——高三年级组长</cite></blockquote>
+                <p class="article-state">观摩活动结束后，各班有序返回自习状态，校园恢复安静。</p>
+                <p class="article-tail" id="articleTail">【后续】当晚放学后，高三（2）班全体学生均安全离校。</p>
+                <div class="article-correction" id="articleCorrection" hidden><span>更正</span><p>经核实，高三（2）班当日应到41人，实到40人。林小满同学于17时41分连续抬头三次，被值周教师带离教室。本文此前表述有误，特此更正。</p></div>
               </div>
-
-              <footer class="article-footer">
-                <div class="article-tags"><span>标签：</span><a href="#news">校园安全</a><a href="#news">疏散演练</a><a href="#news">2019</a></div>
-                <div class="article-actions">
-                  <button type="button" data-dead="打印本文">打印本文</button>
-                  <button type="button" data-dead="分享">分享</button>
-                </div>
-              </footer>
+              <footer class="article-footer"><div class="article-tags"><span>标签：</span><a href="#news">高效晚自习</a><a href="#news">课堂抬头率</a><a href="#news">2019</a></div><div class="article-actions"><button type="button" data-dead="打印本文">打印本文</button><button type="button" data-dead="分享">分享</button></div></footer>
             </article>
-
             <aside class="article-sidebar">
-              <section class="side-panel">
-                <div class="side-panel__head"><h3>本周热点</h3><span>HOT</span></div>
-                <ol class="hot-list">
-                  <li><a href="#news">我校举行2019年秋季应急疏散演练<em>2036</em></a></li>
-                  <li><a href="#news">金秋启航，逐梦一中——开学典礼举行<em>1945</em></a></li>
-                  <li><a href="#notices">关于调整高三年级晚自习时间的通知<em>1722</em></a></li>
-                  <li><a href="#news">第41届田径运动会圆满落幕<em>1580</em></a></li>
-                  <li><a href="#news">家校同心，共育未来——高三家长会<em>1207</em></a></li>
-                </ol>
-              </section>
-
-              <section class="side-panel side-panel--photo">
-                <button class="side-photo open-evidence" type="button" data-evidence="classphoto" aria-label="查看班级合影大图">
-                  <img src="assets/class-photo.svg" alt="高三三班全体师生合影" draggable="false">
-                  <span>高三（3）班全体师生合影</span>
-                </button>
-                <p class="side-photo__caption" id="sidePhotoCaption">拍摄于 2019年9月17日 17:41　摄影：校园电视台</p>
-              </section>
-
-              <section class="side-panel">
-                <div class="side-panel__head"><h3>校园数据</h3><span>LIVE</span></div>
-                <dl class="live-data">
-                  <div><dt>今日访客</dt><dd><b class="visitor-live" data-visitor>1</b> 人</dd></div>
-                  <div><dt>在线人数</dt><dd><b id="sideOnline">0</b> 人</dd></div>
-                  <div><dt>未离校学生</dt><dd><b id="leftStudents">0</b> 人</dd></div>
-                </dl>
-              </section>
+              <section class="side-panel"><div class="side-panel__head"><h3>本周热点</h3><span>HOT</span></div><ol class="hot-list"><li><a href="#news">高三（2）班获评“零抬头示范班”<em>2037</em></a></li><li><a href="#news">把未来写进低头的每一分钟<em>1945</em></a></li><li><a href="#notices">关于开展“课堂抬头率”专项治理的通知<em>1722</em></a></li><li><a href="#notices">关于9月17日晚自习纪律检查结果的通报<em>1580</em></a></li><li><a href="#news">我校举行高三年级心理委员培训会<em>1207</em></a></li></ol></section>
+              <section class="side-panel side-panel--photo"><button class="side-photo open-evidence" type="button" data-evidence="desks" aria-label="查看高三（2）班教室照片"><img src="assets/photos/desk-detail.jpg" alt="高三（2）班晚自习课桌" draggable="false"><span>高三（2）班 · 晚自习</span></button><p class="side-photo__caption" id="sidePhotoCaption">拍摄于 2019-09-17 17:41　摄影：校园电视台</p></section>
+              <section class="side-panel"><div class="side-panel__head"><h3>校园数据</h3><span>LIVE</span></div><dl class="live-data"><div><dt>今日访客</dt><dd><b class="visitor-live" data-visitor>1</b> 人</dd></div><div><dt>今日抬头</dt><dd><b id="newsGaze">0</b> 次</dd></div><div><dt>应到 / 实到</dt><dd><b id="newsAttendance">41 / 41</b></dd></div></dl></section>
             </aside>
           </div>
-
           <section class="news-more">
-            <div class="section-head">
-              <div class="section-head__title"><span class="section-mark"></span><h2>更多校园新闻</h2><em>MORE</em></div>
-            </div>
+            <div class="section-head"><div class="section-head__title"><span class="section-mark"></span><h2>更多校园新闻</h2><em>MORE</em></div></div>
             <div class="news-more__grid">
-              <article class="news-card">
-                <div class="news-card__img"><img src="assets/news-sports.svg" alt="运动会现场" draggable="false"><time>2019-09-12</time></div>
-                <h3><a href="#news">青春无畏，赛场飞扬：直击第41届田径运动会</a></h3>
-                <p>为期两天的田径运动会圆满落幕，共有来自41个班级的运动员参加。</p>
-              </article>
-              <article class="news-card">
-                <div class="news-card__img"><img src="assets/news-class.svg" alt="家长会现场" draggable="false"><time>2019-09-15</time></div>
-                <h3><a href="#news">家校同心，共育未来：高三年级召开家长会</a></h3>
-                <p>本次家长会围绕高三复习节奏、心理调适与家校协同三个方面展开。</p>
-              </article>
-              <article class="news-card">
-                <div class="news-card__img"><img src="assets/news-science.svg" alt="科技节现场" draggable="false"><time>2019-09-10</time></div>
-                <h3><a href="#news">我校学生在市青少年科技创新大赛中获佳绩</a></h3>
-                <p>由信息技术社团选送的五件作品全部获奖，其中一等奖两项。</p>
-              </article>
+              <article class="news-card"><div class="news-card__img"><img src="assets/photos/corridor.jpg" alt="教学楼走廊" draggable="false"><time>2019-09-17</time></div><h3><a href="#news">零抬头，零分心：高三（2）班获评“专注之星”</a></h3><p>“我们班的同学，已经习惯把目光留在自己的课桌上。”</p></article>
+              <article class="news-card"><div class="news-card__img"><img src="assets/photos/hero-classroom.jpg" alt="教室" draggable="false"><time>2019-09-16</time></div><h3><a href="#news">我校举行高三年级心理委员培训会</a></h3><p>本次培训围绕“识别沉默”“倾听同伴”两个主题展开。</p></article>
+              <article class="news-card"><div class="news-card__img"><img src="assets/photos/desk-detail.jpg" alt="教室课桌" draggable="false"><time>2019-09-15</time></div><h3><a href="#news">秋季田径运动会筹备工作有序推进</a></h3><p>各班运动员报名工作已完成，开幕式排练将于下周进行。</p></article>
             </div>
           </section>
-
-          <div class="page-footnote">
-            <span class="footnote-rule"></span>
-            <p>本页共收录新闻 41 条。最后一篇新闻更新于 17:41。</p>
-            <span class="footnote-rule"></span>
-          </div>
+          <div class="page-footnote"><span class="footnote-rule"></span><p>本页共收录校园新闻 12 条 · 最后更新于 17:41</p><span class="footnote-rule"></span></div>
         </div>
       </section>
 
-      <!-- ============ 通知公告页 ============ -->
       <section class="page-section page-notices" id="notices" data-section="notices" data-label="通知公告">
         <div class="page-banner page-banner--notice">
-          <div class="page-banner__bg">
-            <img src="assets/campus-gate.svg" alt="" draggable="false">
-          </div>
+          <div class="page-banner__bg"><img src="assets/photos/hero-classroom.jpg" alt="" draggable="false"></div>
           <div class="wrap page-banner__inner">
-            <nav class="breadcrumb" aria-label="面包屑">
-              <a href="#home">首页</a><span>&gt;</span><span>通知公告</span><span class="crumb-extra">&gt; 全部</span>
-            </nav>
-            <div class="page-banner__title">
-              <p>NOTICE &amp; ANNOUNCEMENT</p>
-              <h2 id="noticePageTitle">通知公告</h2>
-            </div>
+            <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>通知公告</span><span class="crumb-extra">&gt; 全部</span></nav>
+            <div class="page-banner__title"><p>NOTICE &amp; ANNOUNCEMENT</p><h2 id="noticePageTitle">通知公告</h2></div>
             <p class="page-banner__note">信息公开 · 服务师生 · 接受监督</p>
           </div>
         </div>
-
         <div class="wrap page-body">
           <div class="notice-layout">
             <section class="notice-table-wrap">
-              <div class="table-head">
-                <span class="col-title">标 题</span>
-                <span class="col-dept">发布部门</span>
-                <span class="col-date">发布日期</span>
-                <span class="col-reads">阅读</span>
-              </div>
+              <div class="table-head"><span class="col-title">标 题</span><span class="col-dept">发布部门</span><span class="col-date">发布日期</span><span class="col-reads">阅读</span></div>
               <div class="notice-table" id="noticeTable">
-                <button class="notice-row" type="button" data-notice="holiday">
-                  <span class="col-title"><i class="notice-pin">置顶</i>关于2019年国庆节放假安排的通知</span>
-                  <span class="col-dept">办公室</span><span class="col-date">09-16</span><span class="col-reads">1,204</span>
-                </button>
-                <button class="notice-row is-selected" type="button" data-notice="evening">
-                  <span class="col-title">关于调整高三年级晚自习时间的通知</span>
-                  <span class="col-dept">教务处</span><span class="col-date">09-17</span><span class="col-reads" data-mutate="reads">2,036</span>
-                </button>
-                <button class="notice-row" type="button" data-notice="drill">
-                  <span class="col-title">关于开展校园消防安全疏散演练的通知</span>
-                  <span class="col-dept">保卫科</span><span class="col-date">09-15</span><span class="col-reads">1,842</span>
-                </button>
-                <button class="notice-row" type="button" data-notice="grant">
-                  <span class="col-title">关于2019年秋季国家助学金申报工作的通知</span>
-                  <span class="col-dept">政教处</span><span class="col-date">09-12</span><span class="col-reads">963</span>
-                </button>
-                <button class="notice-row notice-row--strange" type="button" data-notice="blackout">
-                  <span class="col-title">关于四号教学楼临时停电的情况说明</span>
-                  <span class="col-dept">总务处</span><span class="col-date">09-17</span><span class="col-reads">41</span>
-                </button>
-                <button class="notice-row" type="button" data-notice="maintenance">
-                  <span class="col-title">关于国庆假期校园网维护的通知</span>
-                  <span class="col-dept">信息中心</span><span class="col-date">09-30</span><span class="col-reads">0</span>
-                </button>
-                <button class="notice-row notice-row--empty" type="button" data-notice="empty">
-                  <span class="col-title">&nbsp;</span><span class="col-dept">&nbsp;</span><span class="col-date">&nbsp;</span><span class="col-reads">&nbsp;</span>
-                </button>
+                <button class="notice-row" type="button" data-notice="holiday"><span class="col-title"><i class="notice-pin">置顶</i>关于2019年国庆节放假安排的通知</span><span class="col-dept">办公室</span><span class="col-date">09-16</span><span class="col-reads">1,204</span></button>
+                <button class="notice-row is-selected" type="button" data-notice="policy"><span class="col-title">关于开展“课堂抬头率”专项治理的通知</span><span class="col-dept">教务处</span><span class="col-date">09-17</span><span class="col-reads">2,037</span></button>
+                <button class="notice-row" type="button" data-notice="inspection"><span class="col-title">关于9月17日晚自习纪律检查结果的通报</span><span class="col-dept">教务处</span><span class="col-date">09-17</span><span class="col-reads">41</span></button>
+                <button class="notice-row" type="button" data-notice="statement"><span class="col-title">关于网传我校学生意外情况的说明</span><span class="col-dept">办公室</span><span class="col-date">09-17</span><span class="col-reads">2,037</span></button>
+                <button class="notice-row" type="button" data-notice="schedule"><span class="col-title">关于调整高三年级晚自习时间的通知</span><span class="col-dept">教务处</span><span class="col-date">09-17</span><span class="col-reads">1,806</span></button>
+                <button class="notice-row" type="button" data-notice="maintenance"><span class="col-title">关于国庆假期校园网维护的通知</span><span class="col-dept">信息中心</span><span class="col-date">09-30</span><span class="col-reads">0</span></button>
               </div>
-
               <div class="notice-detail" id="noticeDetail">
-                <div class="notice-detail__head">
-                  <div>
-                    <span class="detail-dept" id="noticeDetailDept">教务处</span>
-                    <h3 id="noticeDetailTitle">关于调整高三年级晚自习时间的通知</h3>
-                  </div>
-                  <div class="detail-meta">
-                    <time id="noticeDetailDate">2019-09-17</time>
-                    <span>阅读 <b id="noticeDetailReads">2036</b></span>
-                  </div>
-                </div>
+                <div class="notice-detail__head"><div><span class="detail-dept" id="noticeDetailDept">教务处</span><h3 id="noticeDetailTitle">关于开展“课堂抬头率”专项治理的通知</h3></div><div class="detail-meta"><time id="noticeDetailDate">2019-09-17</time><span>阅读 <b id="noticeDetailReads">2037</b></span></div></div>
                 <div class="notice-detail__body" id="noticeDetailBody">
-                  <p>高三年级各班：</p>
-                  <p>经学校研究决定，自9月17日起，高三年级晚自习结束时间调整为21:30。请各班班主任提醒学生按时离校，注意交通安全。</p>
-                  <p>晚自习结束后，请关闭教室门窗及照明设备。如发现四号教学楼四层仍有灯光，请勿前往查看，并及时联系总务处。</p>
-                  <p>特此通知。</p>
+                  <p>高三年级各班、各班主任：</p>
+                  <p>为进一步提升晚自习专注度，减少无关动作对学习效率的影响，经学校研究，决定在全校开展“课堂抬头率”专项治理。现将有关事项通知如下：</p>
+                  <p>一、晚自习期间，学生除翻书、书写外，不得抬头、转头、看钟表或与他人对视。</p>
+                  <p>二、课堂抬头率纳入班级量化考核。抬头一次扣班级量化分1分；同一晚自习抬头3次及以上者，全校通报，并安排至教室后排反省。</p>
+                  <p>三、各班设“低头监督员”一名，负责记录异常抬头情况，每日放学前报教务处。</p>
+                  <p>四、本通知自2019年9月17日起执行。</p>
+                  <p>请各班认真组织学习，确保人人知晓、人人遵守。</p>
                   <p class="notice-sign">临江市第一中学 教务处<br>2019年9月17日</p>
                 </div>
-                <p class="notice-detail__track" id="noticeTrack">该通知已被阅读 2,036 次，其中校外访问 1 次。</p>
+                <p class="notice-detail__track" id="noticeTrack">该通知已被阅读 2,037 次，其中校外访问 1 次。</p>
               </div>
             </section>
-
             <aside class="notice-sidebar">
               <section class="mailbox-card">
-                <div class="mailbox-card__head">
-                  <span class="mailbox-icon">信</span>
-                  <div><h3>校长信箱</h3><p>来信选登 · 已回复</p></div>
-                </div>
-                <article class="mailbox-letter" id="parentLetter">
-                  <p class="letter-title">孩子到现在还没回家</p>
-                  <p class="letter-meta">来信时间：2019-09-17 21:06 · 高三年级家长</p>
-                  <p class="letter-body">校长您好，我是高三（3）班学生家长。孩子说晚自习结束后就回家，但到现在还没有消息。电话能打通，接电话的人说她在四楼。可学校只有三栋楼啊。</p>
-                  <p class="letter-reply">校方回复：已联系班主任核实，请家长放心。我校高三年级共有三个教学班，不存在四班。</p>
-                </article>
+                <div class="mailbox-card__head"><span class="mailbox-icon">信</span><div><h3>校长信箱</h3><p>来信选登 · 已回复</p></div></div>
+                <article class="mailbox-letter" id="parentLetter"><p class="letter-title">孩子最近总低着头</p><p class="letter-meta">来信时间：2019-09-17 21:06 · 高三（2）班家长</p><p class="letter-body">校长您好，孩子回家后一直低着头，叫她吃饭也不肯抬。她说晚自习时，班里有同学因为抬头被老师叫到教室后面罚站。我问她那个同学后来怎么样了，她只说“不要抬头”。请问学校能解释一下吗？</p><p class="letter-reply">校方回复：家长您好，感谢您对学校工作的关心。我校高三（2）班全体学生均已安全到家，不存在体罚或学生失踪的情况。请家长不要传播未经核实的信息，并配合学校做好孩子的心理疏导。</p></article>
                 <a class="mailbox-more" href="#home" data-dead="更多来信">更多来信 <span>→</span></a>
               </section>
-
-              <section class="side-panel">
-                <div class="side-panel__head"><h3>访问统计</h3><span>STAT.</span></div>
-                <dl class="live-data live-data--notice">
-                  <div><dt>今日访问</dt><dd><b class="visitor-live" data-visitor>1</b> 人次</dd></div>
-                  <div><dt>当前在线</dt><dd><b id="noticeOnline">1</b> 人</dd></div>
-                  <div><dt>未登记访客</dt><dd><b id="unknownVisitors">0</b> 人</dd></div>
-                  <div><dt>服务器时间</dt><dd><b>17:41:09</b></dd></div>
-                </dl>
-              </section>
-
-              <div class="notice-tip" id="noticeTip">
-                <span class="notice-tip__mark">!</span>
-                <p>校园网提醒：您正在浏览的通知已归档，部分内容可能无法正常显示。</p>
-              </div>
+              <section class="side-panel"><div class="side-panel__head"><h3>访问统计</h3><span>STAT.</span></div><dl class="live-data live-data--notice"><div><dt>今日访问</dt><dd><b class="visitor-live" data-visitor>1</b> 人次</dd></div><div><dt>当前在线</dt><dd><b id="noticeOnline">1</b> 人</dd></div><div><dt>今日抬头记录</dt><dd><b id="unknownVisitors">0</b> 次</dd></div><div><dt>服务器时间</dt><dd><b>17:41:09</b></dd></div></dl></section>
+              <div class="notice-tip"><span class="notice-tip__mark">!</span><p id="noticeTip">校园网提醒：本页内容为历史存档，部分附件可能无法正常显示。</p></div>
             </aside>
           </div>
-
-          <div class="system-banner" id="systemBanner">
-            <div class="system-banner__left">
-              <span class="system-dot"></span>
-              <p>校园网运行状态：<b>正常</b></p>
-            </div>
-            <p class="system-banner__right">检测到校外访问 · 访问位置：<b>四号教学楼 4F 走廊</b></p>
-          </div>
-
-          <div class="page-footnote page-footnote--notice">
-            <span class="footnote-rule"></span>
-            <p>临江市第一中学办公室 · 信息公开专栏 · 共 41 条记录</p>
-            <span class="footnote-rule"></span>
-          </div>
+          <div class="system-banner" id="systemBanner"><div class="system-banner__left"><span class="system-dot"></span><p>校园网运行状态：<b id="systemStatus">正常</b></p></div><p class="system-banner__right">课堂抬头率监测已接入 · 当前检测到 <b id="gazeCount">0</b> 次抬头</p></div>
+          <div class="page-footnote page-footnote--notice"><span class="footnote-rule"></span><p>临江市第一中学办公室 · 信息公开专栏 · 共 41 条记录</p><span class="footnote-rule"></span></div>
         </div>
       </section>
 
-      <!-- ============ 校园风光 / 监控页 ============ -->
-      <section class="page-section page-campus" id="campus" data-section="campus" data-label="校园风光">
+      <section class="page-section page-campus" id="campus" data-section="campus" data-label="校园影像">
         <div class="page-banner page-banner--campus">
-          <div class="page-banner__bg">
-            <img src="assets/news-sports.svg" alt="" draggable="false">
-          </div>
+          <div class="page-banner__bg"><img src="assets/photos/corridor.jpg" alt="" draggable="false"></div>
           <div class="wrap page-banner__inner">
-            <nav class="breadcrumb" aria-label="面包屑">
-              <a href="#home">首页</a><span>&gt;</span><span id="campusCrumb">校园风光</span><span class="crumb-extra">&gt; 影像资料</span>
-            </nav>
-            <div class="page-banner__title">
-              <p id="campusBannerKicker">BEAUTIFUL CAMPUS</p>
-              <h2 id="campusPageTitle">校园风光</h2>
-            </div>
+            <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span id="campusCrumb">校园影像</span><span class="crumb-extra">&gt; 影像资料</span></nav>
+            <div class="page-banner__title"><p id="campusBannerKicker">CAMPUS IN FRAME</p><h2 id="campusPageTitle">校园影像</h2></div>
             <p class="page-banner__note" id="campusBannerNote">用镜头记录校园最美的样子</p>
           </div>
         </div>
-
         <div class="wrap page-body campus-body">
-          <div class="gallery-head">
-            <div>
-              <p class="gallery-kicker" id="galleryKicker">CAMPUS GALLERY / 2019</p>
-              <h2 class="gallery-title" id="galleryTitle">定格一中</h2>
-              <p class="gallery-desc" id="galleryDesc">晨光、操场、走廊与课堂。我们尝试留下校园每一个普通的日子。</p>
-            </div>
-            <div class="gallery-meta">
-              <span>影像资料</span>
-              <span>更新于 2019-09-17</span>
-              <span class="gallery-status" id="galleryStatus"><i></i> 在线</span>
-            </div>
+          <div class="gallery-head"><div><p class="gallery-kicker" id="galleryKicker">CAMPUS GALLERY / 2019</p><h2 class="gallery-title" id="galleryTitle">定格一中</h2><p class="gallery-desc" id="galleryDesc">晨光、走廊、课桌与窗户。我们试着留下校园每一个安静的日子。</p></div><div class="gallery-meta"><span>影像资料</span><span>更新于 2019-09-17</span><span class="gallery-status" id="galleryStatus"><i></i> 在线</span></div></div>
+          <div class="memory-strip" id="campusGallery">
+            <button class="memory-card open-evidence" type="button" data-evidence="corridor"><img src="assets/photos/corridor.jpg" alt="教学楼走廊" draggable="false"><span>走廊 · 放学后</span></button>
+            <button class="memory-card open-evidence" type="button" data-evidence="classroom"><img src="assets/photos/hero-classroom.jpg" alt="空教室" draggable="false"><span>教室 · 晚自习前</span></button>
+            <button class="memory-card open-evidence" type="button" data-evidence="desks"><img src="assets/photos/desk-detail.jpg" alt="教室课桌" draggable="false"><span>课桌 · 最后一排</span></button>
           </div>
-
-          <div class="feed-wall" id="feedWall">
-            <button class="feed feed--wide" type="button" data-feed="0" aria-label="查看校园正门影像">
+          <div class="feed-wall feed-wall--single" id="feedWall">
+            <button class="feed feed--single open-evidence" type="button" data-evidence="cctv" aria-label="查看高三（2）班监控画面">
               <div class="feed__screen">
-                <img src="assets/campus-gate.svg" alt="校园正门" draggable="false">
-                <span class="feed__scan"></span>
-                <span class="feed__vig"></span>
-                <span class="feed__id">CAM 01</span>
-                <span class="feed__time">2019-09-17 17:41:12</span>
-                <span class="feed__rec"><i></i> REC</span>
-                <span class="feed__mode">实时画面</span>
-                <span class="feed__click">点击查看回放</span>
+                <img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室监控画面" draggable="false">
+                <span class="feed__scan"></span><span class="feed__vig"></span>
+                <span class="feed__id">CAM 02</span><span class="feed__time">2019-09-17 17:41:09</span>
+                <span class="feed__rec"><i></i> REC</span><span class="feed__mode">实时画面</span><span class="feed__target" aria-hidden="true"></span><span class="feed__click">点击查看原始帧</span>
               </div>
-              <div class="feed__caption">
-                <span class="feed__normal">校园正门 · 放学时分</span>
-                <span class="feed__abnormal">画面人数：1</span>
-              </div>
-            </button>
-
-            <button class="feed" type="button" data-feed="1" aria-label="查看操场影像">
-              <div class="feed__screen">
-                <img src="assets/cctv-field.svg" alt="夜间操场" draggable="false">
-                <span class="feed__scan"></span>
-                <span class="feed__vig"></span>
-                <span class="feed__id">CAM 02</span>
-                <span class="feed__time">2019-09-17 17:42:03</span>
-                <span class="feed__rec"><i></i> REC</span>
-                <span class="feed__mode">实时画面</span>
-                <span class="feed__click">点击查看回放</span>
-              </div>
-              <div class="feed__caption">
-                <span class="feed__normal">操场 · 运动会前的黄昏</span>
-                <span class="feed__abnormal">检测到 8 个静止目标</span>
-              </div>
-            </button>
-
-            <button class="feed" type="button" data-feed="2" aria-label="查看走廊监控影像">
-              <div class="feed__screen">
-                <img src="assets/cctv-corridor.svg" alt="四号教学楼走廊" draggable="false">
-                <span class="feed__scan"></span>
-                <span class="feed__vig"></span>
-                <span class="feed__id">CAM 03</span>
-                <span class="feed__time">2019-09-17 17:41:09</span>
-                <span class="feed__rec"><i></i> REC</span>
-                <span class="feed__mode">实时画面</span>
-                <span class="feed__click">点击查看回放</span>
-              </div>
-              <div class="feed__caption">
-                <span class="feed__normal">四号教学楼 · 走廊的灯</span>
-                <span class="feed__abnormal">信号中断 / 重复播放 41 次</span>
-              </div>
-            </button>
-
-            <button class="feed" type="button" data-feed="3" aria-label="查看教室监控影像">
-              <div class="feed__screen">
-                <img src="assets/news-class.svg" alt="晚自习教室" draggable="false">
-                <span class="feed__scan"></span>
-                <span class="feed__vig"></span>
-                <span class="feed__id">CAM 04</span>
-                <span class="feed__time">2019-09-17 17:41:09</span>
-                <span class="feed__rec"><i></i> REC</span>
-                <span class="feed__mode">实时画面</span>
-                <span class="feed__click">点击查看回放</span>
-              </div>
-              <div class="feed__caption">
-                <span class="feed__normal">高三（3）班 · 晚自习</span>
-                <span class="feed__abnormal">教室内人数：41</span>
-              </div>
+              <div class="feed__caption"><span class="feed__normal">高三（2）班 · 晚自习</span><span class="feed__abnormal">应到 41 人 / 实到 41 人 · 抬头率 0.00%</span></div>
             </button>
           </div>
-
+          <div class="monitor-readout" id="monitorReadout">
+            <div class="monitor-readout__head"><span>课堂抬头率监测</span><time>17:41:09</time></div>
+            <div class="monitor-readout__grid"><div><span>应到</span><strong>41</strong></div><div><span>实到</span><strong>41</strong></div><div><span>抬头</span><strong>0</strong></div><div><span>画面目标</span><strong>1</strong></div></div>
+            <div class="monitor-readout__note">系统提示：后排靠窗位置曾检测到一次抬头动作。原始录像已损坏，仅保留静帧。</div>
+          </div>
           <div class="feed-log" id="feedLog">
-            <div class="feed-log__head">
-              <span>SECURITY LOG / 四号教学楼</span>
-              <span>2019-09-17</span>
-            </div>
+            <div class="feed-log__head"><span>SECURITY LOG / 高三（2）班</span><span>2019-09-17</span></div>
             <div class="feed-log__lines">
-              <p><time>17:40:58</time><span>CAM-03</span><b>走廊照明正常</b><em>设备在线</em></p>
-              <p><time>17:41:00</time><span>CAM-03</span><b>线路故障，画面切换至备用电源</b><em>信号弱</em></p>
-              <p><time>17:41:09</time><span>CAM-04</span><b>检测到 41 个目标</b><em>持续</em></p>
-              <p><time>17:42:09</time><span>CAM-04</span><b>检测到 40 个目标</b><em>无人员离开记录</em></p>
-              <p><time>18:22:00</time><span>CAM-03</span><b>走廊照明熄灭</b><em>设备离线</em></p>
+              <p><time>17:40:58</time><span>CAM-02</span><b>系统识别到 41 个座位目标</b><em>正常</em></p>
+              <p><time>17:41:00</time><span>CAM-02</span><b>全班目标保持低头姿态</b><em>抬头率 0.00%</em></p>
+              <p><time>17:41:09</time><span>CAM-02</span><b>后排靠窗目标抬头</b><em>持续 4 秒</em></p>
+              <p><time>17:41:12</time><span>CAM-02</span><b>目标身份：林小满</b><em>已记录</em></p>
+              <p><time>17:41:17</time><span>CAM-02</span><b>教师介入，目标离开画面</b><em>画面丢失</em></p>
+              <p><time>17:41:21</time><span>CAM-02</span><b>画面恢复，检测到 40 个目标</b><em>无人员离开</em></p>
             </div>
-            <p class="feed-log__note">系统提示：本段录像总时长为 41 分钟，没有拍到任何人从四楼离开。</p>
+            <p class="feed-log__note">系统提示：本段录像共 41 秒，没有记录到任何人从高三（2）班离开。</p>
           </div>
-
-          <div class="gallery-quote">
-            <p>“镜头不会说谎。<br>它只是没有把看见的东西全部拍下来。”</p>
-            <span>——校园电视台 · 内部培训手册</span>
-          </div>
-
-          <div class="page-footnote">
-            <span class="footnote-rule"></span>
-            <p>共 41 个影像文件 · 已归档 · 摄像机时钟同步于 2019-09-17 17:41:09</p>
-            <span class="footnote-rule"></span>
-          </div>
+          <div class="gallery-quote"><p>“不要抬头。<br>你看到的东西，也在看着你。”</p><span>——高三年级组 · 晚自习纪律要求</span></div>
+          <div class="page-footnote"><span class="footnote-rule"></span><p>共 41 个影像文件 · 已归档 · 摄像机时钟同步于 2019-09-17 17:41:09</p><span class="footnote-rule"></span></div>
         </div>
       </section>
 
-      <!-- ============ 校史 / 学校概况 ============ -->
-      <section class="page-section page-history" id="history" data-section="history" data-label="学校概况">
+      <section class="page-section page-archive" id="history" data-section="history" data-label="学校概况">
         <div class="page-banner page-banner--history">
-          <div class="page-banner__bg">
-            <img src="assets/class-photo.svg" alt="" draggable="false">
-          </div>
+          <div class="page-banner__bg"><img src="assets/photos/hero-classroom.jpg" alt="" draggable="false"></div>
           <div class="wrap page-banner__inner">
-            <nav class="breadcrumb" aria-label="面包屑">
-              <a href="#home">首页</a><span>&gt;</span><span>学校概况</span><span class="crumb-extra">&gt; 历史沿革</span>
-            </nav>
-            <div class="page-banner__title">
-              <p>ABOUT LINJIANG NO.1</p>
-              <h2>走进一中</h2>
-            </div>
+            <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>学校概况</span><span class="crumb-extra">&gt; 专注教育档案</span></nav>
+            <div class="page-banner__title"><p>ABOUT LINJIANG NO.1</p><h2>学校概况</h2></div>
             <p class="page-banner__note">六十五载，一座学校与一座城的记忆</p>
           </div>
         </div>
-
-        <div class="wrap page-body history-body">
-          <div class="history-intro">
-            <div class="history-intro__copy">
-              <span class="history-overline">1954 — 2019</span>
-              <h2>薪火相传，<br>弦歌不辍。</h2>
-              <p>临江市第一中学创建于1954年，坐落于青槐路44号。六十五年来，学校始终坚持“厚德博学、笃行致远”的校训，形成了严谨、求实、进取的办学传统。</p>
-              <p>学校现有教学班41个，在校学生2,037人，教职工186人。校园占地141亩，建筑面积41,000平方米。</p>
-              <div class="history-signature">
-                <span>临江市第一中学</span>
-                <small>校史馆 · 2019</small>
-              </div>
+        <div class="wrap page-body archive-body">
+          <div class="archive-intro">
+            <div class="archive-intro__copy">
+              <span class="history-overline">2017 — 2019</span>
+              <h2>把每一分钟，<br>都留在书桌上。</h2>
+              <p>临江市第一中学创建于1954年。2017年起，学校启动“无声自习”试点，并在两年内将“课堂抬头率”纳入班级量化考核，形成“零抬头”教育模式。</p>
+              <p>在此期间，学校课堂抬头率连续三年保持全市最低。2019年9月17日，高三（2）班通过“零抬头示范班”验收。</p>
+              <div class="history-signature"><span>临江市第一中学</span><small>校史馆 · 2019</small></div>
             </div>
-            <div class="history-map-wrap">
-              <div class="map-head">
-                <span>校园平面示意图</span>
-                <small>更新于 2019-09-17</small>
-              </div>
-              <div class="campus-map">
-                <svg viewBox="0 0 500 400" role="img" aria-label="临江市第一中学校园平面示意图">
-                  <defs>
-                    <filter id="mapGlow"><feGaussianBlur stdDeviation="6"/></filter>
-                  </defs>
-                  <rect width="500" height="400" fill="#eeeadd"/>
-                  <g stroke="#c3bdad" stroke-width="1.2" opacity=".9">
-                    <path d="M0 80 H500 M0 160 H500 M0 240 H500 M0 320 H500 M80 0 V400 M160 0 V400 M240 0 V400 M320 0 V400 M400 0 V400"/>
-                  </g>
-                  <path d="M40 56 H180 V132 H40Z" fill="#d8d0bb"/>
-                  <path d="M214 50 H390 V125 H214Z" fill="#d8d0bb"/>
-                  <path d="M48 260 H195 V352 H48Z" fill="#d8d0bb"/>
-                  <path d="M300 254 H436 V344 H300Z" fill="#d8d0bb"/>
-                  <path d="M212 280 q55-52 120-4 q38 28 64 18" fill="none" stroke="#8e9a83" stroke-width="17" opacity=".45"/>
-                  <path d="M218 218 H436 V240 H218Z" fill="#9aa58f" opacity=".7"/>
-                  <path d="M66 158 H200 V242 H66Z" fill="none" stroke="#b46b55" stroke-width="3" stroke-dasharray="6 6"/>
-                  <g font-family="Microsoft YaHei, sans-serif" fill="#6e6b5e">
-                    <text x="110" y="102" text-anchor="middle" font-size="13">1号教学楼</text>
-                    <text x="302" y="94" text-anchor="middle" font-size="13">2号教学楼</text>
-                    <text x="121" y="303" text-anchor="middle" font-size="13">3号教学楼</text>
-                    <text x="368" y="303" text-anchor="middle" font-size="13">综合楼</text>
-                    <text x="327" y="232" text-anchor="middle" font-size="12" fill="#7d8a74">操场</text>
-                    <text x="133" y="197" text-anchor="middle" font-size="12" fill="#95705f">老校区</text>
-                    <text x="250" y="382" text-anchor="middle" font-size="13">青槐路 44 号</text>
-                  </g>
-                  <g id="mapBuilding4" class="map-building4">
-                    <path d="M208 152 H300 V196 H208Z" fill="#8a6d5c" opacity=".82"/>
-                    <path d="M208 152 H300 V196 H208Z" fill="none" stroke="#8f392e" stroke-width="2"/>
-                    <text x="254" y="173" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#f4e6d1">4号教学楼</text>
-                    <text x="254" y="189" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="8.5" fill="#e0c4ad">2009年已拆除</text>
-                  </g>
-                  <g id="mapYou" class="map-you">
-                    <path d="M254 198 V211" stroke="#a51f27" stroke-width="1" opacity=".55"/>
-                    <circle cx="254" cy="213" r="18" fill="#a51f27" opacity=".14" filter="url(#mapGlow)"/>
-                    <circle cx="254" cy="213" r="4" fill="#a51f27"/>
-                    <text x="254" y="232" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#a51f27">你在这里</text>
-                  </g>
-                  <g stroke="#9e9989" stroke-width="1.2" fill="none">
-                    <path d="M30 30 H470 V370 H30Z"/>
-                    <path d="M474 46 V30 H458 M26 354 V370 H42"/>
-                  </g>
-                </svg>
-              </div>
-              <p class="map-note" id="mapNote">图例：红色虚线区域为老校区旧址，2009年整体拆除。</p>
-            </div>
+            <figure class="archive-photo"><button class="open-evidence" type="button" data-evidence="classroom" aria-label="查看教室照片大图"><img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室" draggable="false"><span class="photo-chip">档案照片</span></button><figcaption>高三（2）班教室。拍摄于 2019 年 9 月 17 日 17:41。</figcaption></figure>
           </div>
-
-          <div class="timeline-block">
-            <div class="timeline-head">
-              <span>HISTORY</span>
-              <h2>历史沿革</h2>
-              <p>六十五年，是一条从青槐路延伸出去的线。</p>
-            </div>
+          <div class="archive-honors">
+            <p class="archive-honors__label">专注教育 · 主要成果</p>
+            <div class="archive-honors__grid"><div><strong>0.00%</strong><span>课堂抬头率</span></div><div><strong>12</strong><span>零抬头示范班</span></div><div><strong>1,041</strong><span>天无声自习</span></div><div><strong>100%</strong><span>心理辅导覆盖率</span></div></div>
+          </div>
+          <div class="policy-timeline">
+            <div class="timeline-head"><span>POLICY TIMELINE</span><h2>一条政策的三年</h2><p>从“无声”到“零抬头”，每一分钟都有记录。</p></div>
             <div class="timeline" id="historyTimeline">
-              <div class="timeline-item">
-                <time>1954</time>
-                <div><h3>学校创建</h3><p>学校始建，初名“临江初级中学”，借用青槐路一处旧院落办学。</p></div>
+              <div class="timeline-item"><time>2017.09</time><div><h3>“无声自习”试点</h3><p>高三晚自习首次实行“无声管理”，教室安静到能听见粉笔落下的声音。</p></div></div>
+              <div class="timeline-item"><time>2018.03</time><div><h3>抬头率纳入量化考核</h3><p>各班设“低头监督员”，学生抬头一次，扣班级量化分1分。</p></div></div>
+              <div class="timeline-item"><time>2019.03</time><div><h3>“零抬头”全校推行</h3><p>学校将课堂抬头率纳入文明班级评比，要求各班做到“不抬头、不回头、不对视”。</p></div></div>
+              <div class="timeline-item"><time>2019.09.17</time><div><h3>高三（2）班通过验收</h3><p>17时41分，检查组记录：应到41人，实到41人，课堂抬头率0.00%。</p></div></div>
+              <div class="timeline-item timeline-item--dim"><time>2019.09.18</time><div><h3>校园网站停止更新</h3><p>网站首页最后一次维护时间停留在17:41。此后，所有栏目不再更新。</p></div></div>
+            </div>
+          </div>
+          <div class="student-file" id="studentFile">
+            <div class="student-file__head"><div><span>学生档案</span><strong>林小满</strong><small>高三（2）班 · 2019届</small></div><span class="student-file__stamp">已归档</span></div>
+            <div class="student-file__body">
+              <div class="student-id">
+                <div class="student-id__photo"><span>照片已按规定<br>销毁</span></div>
+                <dl><div><dt>姓名</dt><dd>林小满</dd></div><div><dt>班级</dt><dd>高三（2）班</dd></div><div><dt>学号</dt><dd>2017041</dd></div><div><dt>座位</dt><dd>最后一排靠窗</dd></div><div><dt>备注</dt><dd>本月取消评优资格</dd></div></dl>
               </div>
-              <div class="timeline-item">
-                <time>1968</time>
-                <div><h3>迁址现址</h3><p>学校迁至青槐路44号，逐步形成完整的校园格局。</p></div>
-              </div>
-              <div class="timeline-item">
-                <time>1978</time>
-                <div><h3>市重点中学</h3><p>被确定为临江市重点中学，办学规模不断扩大。</p></div>
-              </div>
-              <div class="timeline-item">
-                <time>1997</time>
-                <div><h3>省级示范高中</h3><p>通过省级示范性普通高中验收，进入新的发展阶段。</p></div>
-              </div>
-              <div class="timeline-item">
-                <time>2009</time>
-                <div><h3>老校区改造</h3><p>原四号教学楼拆除，新教学区建成启用。学校办学条件显著改善。</p></div>
-              </div>
-              <div class="timeline-item timeline-item--dim">
-                <time>2019</time>
-                <div><h3>校园网站停止更新</h3><p>9月17日17时41分，校园网站发布最后一条通知后停止更新。</p></div>
-              </div>
-              <div class="timeline-item timeline-item--ghost" id="timelineGhost">
-                <time>2019</time>
-                <div>
-                  <h3>四号教学楼恢复使用</h3>
-                  <p>9月17日17时41分，四号教学楼四层恢复供电。请高三年级（4）班同学回到教室。</p>
-                  <span class="timeline-stamp">记录人：夜间值班组</span>
-                </div>
+              <blockquote class="student-diary">“9月17日，晴。<br>晚自习时，我抬头看了三次窗外。<br>第一次看钟，第二次看天，第三次，看见走廊里有人走过。<br>值周老师让我站到教室最后。全班都低着头，没有人看我。<br>老师说，只要我一直低着头，就不会影响别人。<br>可是我想，如果我一直不抬头，是不是就没有人会发现我？”<cite>——摘自林小满周记，2019年9月17日</cite></blockquote>
+              <div class="punishment-slip">
+                <div class="punishment-slip__head"><span>临江市第一中学</span><strong>学生处分决定</strong><small>编号：LYZ-JC-2019-0917</small></div>
+                <p>高三（2）班学生林小满，于2019年9月17日17时41分晚自习期间，无视课堂纪律，连续抬头三次，严重影响班级“零抬头”评比。经研究决定，给予全校通报批评，取消本学年评优资格，并安排至教室后排反省。</p>
+                <p>望全体同学引以为戒，自觉保持低头专注。</p>
+                <div class="punishment-slip__sign">临江市第一中学 教务处　2019年9月17日</div>
+                <div class="punishment-slip__stamp">教务处<br>已备案</div>
               </div>
             </div>
           </div>
-
-          <div class="duty-note-wrap">
-            <div class="duty-note__label">
-              <span>档案附件</span>
-              <strong>夜间值班记录</strong>
-              <small>2019年9月17日 · 手写原件扫描</small>
+          <div class="incident-file" id="incidentReport">
+            <div class="incident-file__tab">未公开 · 内部存档</div>
+            <div class="incident-file__head"><span>关于高三（2）班学生林小满有关情况的说明</span><small>归档时间：2019-09-18 00:17</small></div>
+            <div class="incident-file__body">
+              <p>9月17日18时56分，高三（2）班学生林小满经抢救无效死亡。经现场勘查，初步排除他杀。</p>
+              <p>事发前，该生因晚自习期间多次抬头，被值周教师安排至教室后排反省。</p>
+              <p>9月17日21时06分，学生家长向校长信箱来信询问。9月18日，学校发布《关于网传我校学生意外情况的说明》，统一对外口径为：全体学生均已安全离校，无人员伤亡，无人员失踪。</p>
+              <p>9月18日起，该班多名学生反映，晚自习时后排靠窗的座位有人抬头。教室监控多次捕捉到一名女生，但现场核查时座位为空。此后，高三（2）班课堂抬头率一直保持0.00%。</p>
+              <p class="incident-file__redacted">校内知情人名单：<span>■■■■■■■■■■</span></p>
+              <p class="incident-file__seal">本页内容不得复制、传播或向学生及家长出示。</p>
             </div>
-            <article class="duty-note" id="dutyNote">
-              <p>17:41　四号楼停电。立即联系总务处。</p>
-              <p>17:45　高三年级清点人数。应到 2037，实到 2036。</p>
-              <p>17:51　四号楼只有三层。但是有人在四楼敲窗户。</p>
-              <p>18:00　不要开灯。不要回应。</p>
-              <p>18:22　灯灭了。</p>
-              <p class="duty-note__last">值班人：<span>（此处字迹无法辨认）</span></p>
-              <div class="duty-note__stamp">档案室<br>已封存</div>
-            </article>
           </div>
-
-          <div class="history-bridge" id="historyBridge">
-            <p>您已浏览到学校概况的最后一页。</p>
-            <p>下面没有内容了。</p>
-            <span>请向下滚动以关闭本页</span>
-          </div>
+          <div class="archive-bridge" id="archiveBridge"><p>您已浏览到学校概况的最后一页。</p><p>此页面已被归档。</p><span>请关闭网页，继续保持低头。</span></div>
         </div>
       </section>
 
-      <!-- ============ 下行 / 深渊 ============ -->
-      <section class="descent" id="descent" data-section="descent" data-label="四号教学楼">
-        <div class="descent__sticky">
-          <img class="descent__bg" src="assets/stairs.svg" alt="昏暗的楼梯间" draggable="false">
-          <div class="descent__tint"></div>
-          <div class="descent__scan"></div>
-
-          <div class="descent__hud">
-            <div class="descent__hud-left">
-              <span class="descent__rec"><i></i> REC</span>
-              <span>四号教学楼 · 内部通道</span>
-            </div>
-            <div class="descent__floor">
-              <small>当前楼层</small>
-              <strong id="floorNumber">4F</strong>
-              <span>↓</span>
-            </div>
-            <div class="descent__hud-right">
-              <span>2019-09-17</span>
-              <time>17:41:09</time>
-            </div>
-          </div>
-
-          <div class="descent__copy">
-            <p data-descent-phase="0">2019年9月17日，下午五点四十一分。<br>四号教学楼停电。</p>
-            <p data-descent-phase="1">停电持续了四分钟。<br>但监控录像里，四楼的灯亮了四十一分钟。</p>
-            <p data-descent-phase="2">没有人从四楼下来。<br>查看录像的人，却开始一个接一个地数楼梯。</p>
-            <p data-descent-phase="3">楼梯只有四十一级。<br>如果你已经数到第四十二级，请不要停下。</p>
-          </div>
-
-          <div class="descent__counter">
-            <span>你已向下</span>
-            <b id="descentSteps">41</b>
-            <span>级台阶</span>
-          </div>
-
-          <div class="descent__whisper" id="descentWhisper">不要回头</div>
-          <div class="descent__continue"><span>继续向下</span><i></i></div>
-        </div>
-      </section>
-
-      <!-- ============ 终章 ============ -->
-      <section class="finale" id="finale" data-section="finale" data-label="高三（3）班">
+      <section class="finale" id="finale" data-section="finale" data-label="高三（2）班">
         <div class="finale__sticky" id="finaleStage">
           <div class="finale__camera" id="finaleCamera">
-            <img class="finale__classroom" src="assets/finale-class.svg" alt="晚自习教室监控画面" draggable="false">
-            <div class="finale__faces" aria-hidden="true"></div>
-            <div class="finale__grade"></div>
-            <div class="finale__scanlines"></div>
-            <div class="finale__static" id="finaleStatic"></div>
+            <img class="finale__classroom" src="assets/photos/hero-classroom.jpg" alt="高三（2）班晚自习教室" draggable="false">
+            <div class="finale__grade"></div><div class="finale__scanlines"></div><div class="finale__static" id="finaleStatic"></div>
           </div>
-
-          <div class="finale__face" id="finaleFace" aria-hidden="true">
-            <img src="assets/face.svg" alt="" draggable="false">
-            <div class="finale__face-noise"></div>
-          </div>
-
-          <div class="finale__hud">
-            <span class="finale__cam">CAM 04 / 高三（3）班</span>
-            <span class="finale__clock" id="finaleClock">17:41:09</span>
-          </div>
-
+          <div class="finale__face" id="finaleFace" aria-hidden="true"><img src="assets/face.svg" alt="" draggable="false"><div class="finale__face-noise"></div></div>
+          <div class="finale__hud"><span class="finale__cam">CAM 02 / 高三（2）班</span><span class="finale__clock" id="finaleClock">17:41:09</span></div>
           <div class="finale__copy" id="finaleCopy">
-            <p data-final-phase="0">晚自习还没有结束。</p>
-            <p data-final-phase="1">请保持安静。<br>老师马上就回来。</p>
-            <p data-final-phase="2">最后一排靠窗的位置，<br>多了一个人。</p>
-            <p data-final-phase="3">不要和它对视。</p>
+            <p data-final-phase="0">9月17日，17:41。<br>高三（2）班，晚自习。</p>
+            <p data-final-phase="1">应到 41 人。<br>实到 41 人。<br>课堂抬头率 0.00%。</p>
+            <p data-final-phase="2">最后一排靠窗的座位，<br>有人抬起了头。</p>
+            <p data-final-phase="3">不要看她。<br>继续低头。</p>
             <p data-final-phase="4">你终于抬头了。</p>
           </div>
-
           <div class="finale__flash" id="finaleFlash"></div>
-
           <div class="finale__end" id="finaleEnd" aria-hidden="true">
             <div class="finale__end-inner">
-              <div class="end-crest" aria-hidden="true">
-                <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="48" fill="none" stroke="#9d2429" stroke-width="1.2"/>
-                  <circle cx="50" cy="50" r="42" fill="none" stroke="#9d2429" stroke-width=".5" opacity=".4"/>
-                  <text x="50" y="60" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="27" fill="#9d2429">一中</text>
-                  <text x="50" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.2" letter-spacing="1.6" fill="#9d2429">1954</text>
-                </svg>
-              </div>
+              <div class="end-crest" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#9d2429" stroke-width="1.2"/><circle cx="50" cy="50" r="42" fill="none" stroke="#9d2429" stroke-width=".5" opacity=".4"/><text x="50" y="60" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="27" fill="#9d2429">一中</text><text x="50" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.2" letter-spacing="1.6" fill="#9d2429">1954</text></svg></div>
               <p class="end-eyebrow">LINJIANG NO.1 SENIOR HIGH SCHOOL</p>
               <h2>本页已浏览完毕</h2>
               <div class="end-rule"></div>
-              <p class="end-copy">
-                没有第 42 条公告。<br>
-                没有四号教学楼。<br>
-                也没有人在四楼。
-              </p>
-              <p class="end-note">请不要在 17:41 之后再次访问本站。</p>
+              <p class="end-copy">应到 41 人。<br>实到 41 人。<br>无人抬头。</p>
+              <p class="end-note">林小满 · 高三（2）班 · 第 41 号座位</p>
               <button class="end-restart" id="restartBtn" type="button">重新访问</button>
-              <div class="end-stats">
-                <span>访问序号 <b>0041</b></span>
-                <span>浏览时长 <b id="endDuration">00:00</b></span>
-                <span>向下滚动 <b id="endScrollCount">0</b> 次</span>
-              </div>
+              <div class="end-stats"><span>访问序号 <b>0041</b></span><span>浏览时长 <b id="endDuration">00:00</b></span><span>向下滚动 <b id="endScrollCount">0</b> 次</span></div>
             </div>
             <p class="end-foot">临江市第一中学 · 校园网站历史存档 · 2019—2019</p>
-            <p class="end-disclaimer">本作品为虚构创作，人物、学校与事件均属虚构。请勿在深夜独自浏览。</p>
+            <p class="end-disclaimer">本作品为虚构创作，人物、学校与事件均属虚构。请勿在深夜独自浏览，也请保持低头。</p>
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- 证据弹窗 -->
     <div class="evidence-modal" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle" hidden>
       <div class="evidence-modal__backdrop" data-close-modal></div>
       <div class="evidence-modal__panel">
-        <div class="evidence-modal__head">
-          <div>
-            <p class="evidence-modal__kicker" id="evidenceKicker">影像资料 / 校园电视台</p>
-            <h2 id="evidenceTitle">影像资料</h2>
-          </div>
-          <button class="evidence-close" id="evidenceClose" type="button" aria-label="关闭">×</button>
-        </div>
-        <div class="evidence-modal__media">
-          <img id="evidenceImage" src="assets/news-ceremony.svg" alt="">
-          <span class="evidence-modal__scan"></span>
-          <div class="evidence-modal__stamp" id="evidenceStamp">2019-09-17 17:41:09</div>
-        </div>
-        <div class="evidence-modal__foot">
-          <p id="evidenceCaption">拍摄于 2019 年 9 月 17 日。</p>
-          <p id="evidenceMeta">档案编号：LJYZ-PH-0117</p>
-        </div>
+        <div class="evidence-modal__head"><div><p class="evidence-modal__kicker" id="evidenceKicker">影像资料 / 校园电视台</p><h2 id="evidenceTitle">影像资料</h2></div><button class="evidence-close" id="evidenceClose" type="button" aria-label="关闭">×</button></div>
+        <div class="evidence-modal__media"><img id="evidenceImage" src="assets/photos/hero-classroom.jpg" alt=""><span class="evidence-modal__scan"></span><div class="evidence-modal__stamp" id="evidenceStamp">2019-09-17 17:41:09</div></div>
+        <div class="evidence-modal__foot"><p id="evidenceCaption">拍摄于 2019 年 9 月 17 日。</p><p id="evidenceMeta">档案编号：LJYZ-PH-0117</p></div>
       </div>
     </div>
 

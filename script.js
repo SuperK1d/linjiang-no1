@@ -33,7 +33,6 @@
     noticeLate: false,
     campusWatch: false,
     historyDeep: false,
-    descentPhase: -1,
     finalePhase: -1,
     finaleFlash: false
   };
@@ -44,7 +43,6 @@
     ["notices", $("#notices")],
     ["campus", $("#campus")],
     ["history", $("#history")],
-    ["descent", $("#descent")],
     ["finale", $("#finale")]
   ].filter(([, el]) => el);
 
@@ -53,9 +51,7 @@
   }
 
   body.dataset.stage = "0";
-  const descent = $("#descent");
   const finale = $("#finale");
-  if (descent) descent.dataset.phase = "0";
   if (finale) finale.dataset.phase = "0";
 
   /* -------------------------------------------------------
@@ -581,35 +577,36 @@
     heroCountdown: $("#heroCountdown"),
     onlineCount: $("#onlineCount"),
     footerOnline: $("#footerOnline"),
-    sideOnline: $("#sideOnline"),
     noticeOnline: $("#noticeOnline"),
     unknownVisitors: $("#unknownVisitors"),
-    leftStudents: $("#leftStudents"),
     visitorCount: $("#visitorCount"),
     navNews: $("#navNews"),
     navNotices: $("#navNotices"),
     navCampus: $("#navCampus"),
     navContact: $("#navContact"),
     searchInput: $("#searchInput"),
-    backTopLabel: $("#backTopLabel"),
     articleTitle: $("#newsPageTitle"),
     articleHeadline: $(".article-header h1"),
     articleTail: $("#articleTail"),
     articleCorrection: $("#articleCorrection"),
     sidePhotoCaption: $("#sidePhotoCaption"),
+    articlePhotoCaption: $("#articlePhotoCaption"),
+    newsGaze: $("#newsGaze"),
+    newsAttendance: $("#newsAttendance"),
     parentLetter: $("#parentLetter"),
-    noticeTip: $("#noticeTip p"),
+    noticeTip: $("#noticeTip"),
     systemBanner: $("#systemBanner"),
-    mapNote: $("#mapNote"),
+    systemStatus: $("#systemStatus"),
+    gazeCount: $("#gazeCount"),
     historyPage: $("#history"),
+    archiveBridge: $("#archiveBridge"),
+    incidentReport: $("#incidentReport"),
     campusPage: $("#campus"),
     campusPageTitle: $("#campusPageTitle"),
     galleryKicker: $("#galleryKicker"),
     galleryTitle: $("#galleryTitle"),
     galleryDesc: $("#galleryDesc"),
     galleryStatus: $("#galleryStatus"),
-    floorNumber: $("#floorNumber"),
-    descentSteps: $("#descentSteps"),
     endDuration: $("#endDuration"),
     endScrollCount: $("#endScrollCount"),
     finaleClock: $("#finaleClock")
@@ -619,13 +616,13 @@
     "临江市第一中学",
     "临江市第一中学 · 校园新闻",
     "临江市第一中学 · 通知公告",
-    "临江市第一中学 · 校园风光",
-    "临江市第一中学 · 校园网存档",
+    "临江市第一中学 · 校园影像",
+    "临江市第一中学 · 学校概况",
     "临江市第一中学"
   ];
 
   function propagateOnline(n) {
-    [el.onlineCount, el.footerOnline, el.sideOnline, el.noticeOnline].forEach((node) => {
+    [el.onlineCount, el.footerOnline, el.noticeOnline].forEach((node) => {
       if (node) node.textContent = n;
     });
   }
@@ -634,65 +631,29 @@
     const s = clamp(stage, 0, 5);
     body.dataset.stage = String(s);
 
-    const labels = {
-      news: ["校园新闻", "校园旧闻", "校园旧闻", "校园旧闻", "校园旧闻", "校园旧闻"],
-      notices: ["通知公告", "通知公告", "未读通知", "未读通知", "41 条未读", "41 条未读"],
-      campus: ["校园风光", "校园风光", "校园风光", "监控回放", "监控回放", "监控回放"],
-      contact: ["联系我们", "联系我们", "联系我们", "找到我们", "找到我们", "找到我们"]
-    };
-
-    setText(el.navNews, labels.news[s]);
-    setText(el.navNotices, labels.notices[s]);
-    setText(el.navCampus, labels.campus[s]);
-    setText(el.navContact, labels.contact[s]);
-
+    // Keep the public face of the site calm. The wrongness is in the copy,
+    // the records and the images, not in a noisy navigation bar.
     if (s === 0) {
-      if (el.weatherText) el.weatherText.innerHTML = '<i class="weather-icon">☁</i> 临江 多云 17℃';
-      setText(el.examCountdown, "264");
-      setText(el.heroCountdown, "264");
       propagateOnline(0);
       setText(el.unknownVisitors, "0");
-      setText(el.leftStudents, "0");
-    } else if (s === 1) {
+      setText(el.newsGaze, "0");
+      setText(el.newsAttendance, "41 / 41");
+    } else if (s >= 1) {
       propagateOnline(1);
-    } else if (s === 2) {
-      if (el.weatherText) el.weatherText.innerHTML = '<i class="weather-icon">☁</i> 临江 停电 17℃';
-      setText(el.examCountdown, "41");
-      setText(el.heroCountdown, "41");
-      propagateOnline(1);
-      setText(el.unknownVisitors, "0");
-      setText(el.leftStudents, "1");
-      setText(el.articleTitle, "校园旧闻");
-      document.title = stageTitles[2];
-    } else if (s === 3) {
-      if (el.weatherText) el.weatherText.innerHTML = '<i class="weather-icon">☁</i> 楼道 17℃';
-      setText(el.examCountdown, "00");
-      propagateOnline(41);
-      setText(el.unknownVisitors, "1");
-      setText(el.leftStudents, "1");
-      setText(el.articleTitle, "校园旧闻");
-      setText(el.backTopLabel, "回到首页");
-      document.title = stageTitles[3];
-    } else if (s >= 4) {
-      if (el.weatherText) el.weatherText.innerHTML = '<i class="weather-icon">☁</i> 临江 有雾 17℃';
-      setText(el.examCountdown, "—");
-      setText(el.heroCountdown, "—");
-      propagateOnline(41);
-      setText(el.unknownVisitors, "1");
-      setText(el.leftStudents, "—");
-      setText(el.headerDate, "2019年9月17日 星期二");
-      setText(el.backTopLabel, "回不去了");
-      setText(el.visitorCount, "0041");
-      if (el.searchInput) el.searchInput.placeholder = "搜索已归档页面…";
-      document.title = stageTitles[4];
+      document.title = stageTitles[Math.min(4, s)];
     }
 
-    if (s >= 3 && el.ghostBar) el.ghostBar.classList.add("is-corrupt");
-    if (s < 3 && el.ghostBar) el.ghostBar.classList.remove("is-corrupt");
-
-    if (el.searchInput && s >= 4) el.searchInput.placeholder = "你在找谁？";
-    if (el.articleHeadline && flags.newsLate && !el.articleHeadline.textContent.includes("未完成")) {
-      el.articleHeadline.textContent = "我校举行2019年秋季应急疏散演练（未完成）";
+    if (s >= 3) {
+      if (el.ghostBar) el.ghostBar.classList.add("is-corrupt");
+      setText(el.newsAttendance, "41 / 40");
+      setText(el.newsGaze, "1");
+      setText(el.gazeCount, "1");
+      setText(el.unknownVisitors, "1");
+      setText(el.systemStatus, "异常");
+    }
+    if (s >= 4) {
+      if (el.searchInput) el.searchInput.placeholder = "搜索已归档页面…";
+      if (el.campusPageTitle && flags.campusWatch) setText(el.campusPageTitle, "校园监控");
     }
 
     if (!isInitial) {
@@ -700,20 +661,16 @@
       if (s >= 1) audio.stageCue(s);
     }
 
-    // intensity of the fixed analog film overlay
-    const decay = [0.015, 0.055, 0.11, 0.2, 0.3, 0.4][s];
-    const scan = [0, 0, 0.025, 0.08, 0.13, 0.2][s];
-    const grain = [0.028, 0.035, 0.045, 0.052, 0.065, 0.075][s];
+    const decay = [0.015, 0.045, 0.09, 0.16, 0.25, 0.36][s];
+    const scan = [0, 0, 0.018, 0.05, 0.1, 0.16][s];
+    const grain = [0.028, 0.034, 0.042, 0.052, 0.062, 0.072][s];
     root.style.setProperty("--decay", String(decay));
     root.style.setProperty("--scan", String(scan));
     root.style.setProperty("--grain-opacity", String(grain));
 
     if (!isInitial && s > 0) {
-      if (s === 2) {
-        flashScreen(false, 500);
-      } else if (s >= 3) {
-        flashScreen(true, 430);
-      }
+      if (s === 2) flashScreen(false, 420);
+      else if (s >= 3) flashScreen(false, 330);
     }
   }
 
@@ -730,93 +687,81 @@
     if (flags.newsLate) return;
     flags.newsLate = true;
     if (el.articleCorrection) el.articleCorrection.hidden = false;
-    if (el.articleHeadline) el.articleHeadline.textContent = "我校举行2019年秋季应急疏散演练（未完成）";
     if (el.articleTail) {
-      el.articleTail.textContent = "【后续】截至发稿时，未到达集合点的1名学生已返回班级。但该班当日考勤记录显示：无缺席。";
+      el.articleTail.textContent = "【后续】经核实，当晚高三（2）班共40名学生安全离校。";
     }
     if (el.sidePhotoCaption) {
-      el.sidePhotoCaption.textContent = "拍摄于 2019年9月17日 17:41　合影人数：42";
+      el.sidePhotoCaption.textContent = "拍摄于 2019-09-17 17:41　画面中可见 40 人";
     }
-    $$("[data-article-read]").forEach((node) => { node.textContent = "2037"; });
+    if (el.articlePhotoCaption) {
+      el.articlePhotoCaption.textContent = "高三（2）班晚自习现场 / 拍摄于 17:41，画面中可见 40 人";
+    }
+    setText(el.newsGaze, "1");
+    setText(el.newsAttendance, "41 / 40");
     const articleState = $(".article-state");
     if (articleState) {
-      articleState.textContent = "疏散演练结束后，各班有序返回教室。校园恢复正常教学秩序。";
+      articleState.textContent = "观摩活动结束后，各班有序返回自习状态。高三（2）班的灯一直亮到很晚。";
     }
     advanceStage(2);
-    queueToast("页面内容与存档记录存在 1 处出入。", 6200);
+    flashScreen(false, 240);
+    queueToast("原始考勤记录已补入：应到41人，实到40人。", 4200);
+  }
+
+  function setNoticeRowTitle(key, text) {
+    const row = $$(".notice-row").find((item) => item.dataset.notice === key);
+    if (!row) return;
+    const title = row.querySelector(".col-title");
+    if (!title) return;
+    const pin = title.querySelector(".notice-pin");
+    title.textContent = text;
+    if (pin) title.prepend(pin);
   }
 
   function triggerNoticeLate() {
     if (flags.noticeLate) return;
     flags.noticeLate = true;
 
-    const noticeRows = $$(".notice-row");
-    const evening = noticeRows.find((row) => row.dataset.notice === "evening");
-    const blackout = noticeRows.find((row) => row.dataset.notice === "blackout");
-    const maintenance = noticeRows.find((row) => row.dataset.notice === "maintenance");
-    if (evening) {
-      const title = evening.querySelector(".col-title");
-      if (title) title.childNodes[title.childNodes.length - 1].textContent = "关于高三年级晚自习不再结束的通知";
-    }
-    if (blackout) {
-      const title = blackout.querySelector(".col-title");
-      if (title) title.textContent = "关于四号教学楼不存在的说明";
-    }
-    if (maintenance) {
-      const title = maintenance.querySelector(".col-title");
-      if (title) title.textContent = "请不要在 17:41 关闭本页面";
-    }
+    setNoticeRowTitle("inspection", "关于9月17日晚自习纪律检查结果的通报（修订）");
+    setNoticeRowTitle("statement", "关于网传我校学生意外情况的说明（第二次）");
 
     const letter = el.parentLetter;
     if (letter) {
-      const bodyP = letter.querySelector(".letter-body");
       const replyP = letter.querySelector(".letter-reply");
-      if (bodyP) {
-        bodyP.textContent = "校长您好，我是高三（3）班学生家长。孩子说晚自习结束后就回家，但到现在还没有消息。电话能打通，接电话的人说她在四楼。可她说，四楼还有一间教室亮着。";
-      }
       if (replyP) {
-        replyP.textContent = "校方回复：我校高三年级共有三个教学班。已确认四号教学楼于2009年拆除，请家长不要相信网络传言。";
+        replyP.textContent = "校方回复：经核实，林小满同学已于17时41分被带离教室，目前由家长陪同。学校正积极配合家长处理后续事宜，请家长不要传播未经核实的信息。";
       }
     }
-    if (el.noticeTip) {
-      el.noticeTip.textContent = "校园网提醒：您正在阅读的通知尚未发布。发布日期：2019-09-17 17:41。";
-    }
-    if (el.systemBanner) {
-      const title = el.systemBanner.querySelector(".system-banner__left p");
-      const location = el.systemBanner.querySelector(".system-banner__right");
-      if (title) title.innerHTML = "校园网运行状态：<b>异常</b>";
-      if (location) location.innerHTML = "检测到校内访问 · 访问位置：<b>四号教学楼 4F 走廊</b>";
-    }
+    setText(el.noticeTip, "校园网提醒：本页通知存在 2 条修订记录，原始版本已被替换。");
+    setText(el.systemStatus, "异常");
+    setText(el.gazeCount, "1");
+    setText(el.unknownVisitors, "1");
+    setText(el.noticeOnline, "1");
+
     if (typeof noticeContent !== "undefined") {
-      noticeContent.evening.title = "关于高三年级晚自习不再结束的通知";
-      noticeContent.evening.body = `
-        <p>高三年级各班：</p>
-        <p>经学校研究决定，自9月17日起，高三年级晚自习不再结束。请各班班主任提醒学生留在原位，不要离开教室。</p>
-        <p>晚自习结束后，请保持照明设备开启。如发现四号教学楼四层仍有灯光，请勿前往查看，也不要抬头。</p>
-        <p>特此通知。</p>
+      noticeContent.inspection.title = "关于9月17日晚自习纪律检查结果的通报（修订）";
+      noticeContent.inspection.body = `
+        <p>9月17日晚自习期间，教务处对各班课堂抬头情况进行了检查。现将结果通报如下：</p>
+        <p>一、高三（2）班应到41人，实到41人，课堂抬头率0.00%，提出表扬，并授予本月“零抬头示范班”称号。</p>
+        <p>二、检查期间，高三（2）班林小满同学累计抬头3次，经值周教师提醒仍未改正，影响课堂秩序。现取消其本月评优资格，并安排至教室后排反省。</p>
+        <p>三、请其他同学引以为戒，继续保持低头专注。</p>
+        <p class="notice-revision">修订记录：林小满同学于17时41分离开教室后，未再返回。</p>
         <p class="notice-sign">临江市第一中学 教务处<br>2019年9月17日</p>`;
-      noticeContent.blackout.title = "关于四号教学楼不存在的说明";
-      noticeContent.blackout.body = `
-        <p>经核查，我校从未建设四号教学楼。学校现有教学楼三栋，最高为三层。</p>
-        <p>2019年9月17日17时41分起，有师生反映四号教学楼四层仍有照明。该建筑已于2009年拆除，不具备供电条件。</p>
-        <p>请广大师生及家长不要前往青槐路44号老校区旧址。如已在四楼，请保持安静，等待灯灭。</p>
-        <p class="notice-sign">临江市第一中学 总务处<br>2019年9月17日</p>`;
-      noticeContent.maintenance.title = "请不要在 17:41 关闭本页面";
-      noticeContent.maintenance.body = `
-        <p>校园网用户：</p>
-        <p>本页面正在从 2019 年 9 月 17 日 17:41:09 的备份中恢复。恢复过程尚未结束。</p>
-        <p>请在恢复完成前保持浏览器开启。不要刷新，不要关闭，也不要让屏幕熄灭。</p>
-        <p>如果您看到了这条通知，说明您已经被计入访问人数。</p>
-        <p class="notice-sign">临江市第一中学 信息中心<br>2019年9月17日</p>`;
-      if (currentNoticeKey && ["evening", "blackout", "maintenance"].includes(currentNoticeKey)) {
+      noticeContent.statement.title = "关于网传我校学生意外情况的说明（第二次）";
+      noticeContent.statement.body = `
+        <p>9月17日晚，有网民在社交平台发布“临江一中一名学生因被老师批评后坠楼”等信息。经核实，上述消息不实。</p>
+        <p>一、我校高三年级当天晚自习秩序正常，全体学生均已安全离校，无人员伤亡，无人员失踪。</p>
+        <p>二、学校高度重视学生心理健康，已安排心理教师对相关班级开展疏导。</p>
+        <p>三、请广大师生和家长不信谣、不传谣，共同维护校园稳定。对恶意传播不实信息者，学校保留追究法律责任的权利。</p>
+        <p class="notice-revision">修订记录：对外说明中“全体学生均已安全离校”一句为统一口径。内部情况另行归档。</p>
+        <p class="notice-sign">临江市第一中学<br>2019年9月17日</p>`;
+      if (currentNoticeKey && ["inspection", "statement"].includes(currentNoticeKey)) {
         selectNotice(currentNoticeKey);
       }
     }
-    setText(el.unknownVisitors, "1");
-    setText(el.noticeOnline, "1");
+
     advanceStage(3);
-    flashScreen(false, 380);
-    queueToast("检测到 1 位未登记访客。", 6200);
+    flashScreen(false, 300);
+    queueToast("系统记录：今日出现 1 次抬头。", 4200);
   }
 
   function triggerCampusWatch() {
@@ -825,15 +770,15 @@
     el.campusPage?.classList.add("is-watch");
     setText(el.campusPageTitle, "校园监控");
     setText($("#campusBannerKicker"), "SECURITY FOOTAGE / 2019-09-17");
-    setText($("#campusBannerNote"), "内部监控网络 · 未经许可禁止访问");
+    setText($("#campusBannerNote"), "内部监控 · 未经许可禁止访问");
     setText($("#campusCrumb"), "校园监控");
-    setText(el.galleryKicker, "SECURITY FOOTAGE / INTERNAL USE ONLY");
+    setText(el.galleryKicker, "SECURITY FOOTAGE / CLASS 2");
     setText(el.galleryTitle, "监控回放");
-    setText(el.galleryDesc, "四号教学楼监控信号于 2019-09-17 17:41 中断。以下为系统自动备份的 41 分钟影像。观看时请保持安静。");
+    setText(el.galleryDesc, "高三（2）班晚自习监控。原始录像已损坏，系统仅保留 2019-09-17 17:41:09 的一帧静帧。");
     if (el.galleryStatus) el.galleryStatus.innerHTML = "<i></i> 信号已接入";
-    setText(el.navCampus, "监控回放");
+    setText(el.navCampus, "校园监控");
     advanceStage(4);
-    queueToast("监控服务已重新连接。正在播放 2019-09-17 的备份影像。", 6500);
+    queueToast("监控服务已连接。正在读取 2019-09-17 的备份影像。", 4400);
     audio.whisper();
   }
 
@@ -841,49 +786,16 @@
     if (flags.historyDeep) return;
     flags.historyDeep = true;
     el.historyPage?.classList.add("is-deep");
-    if (el.mapNote) {
-      el.mapNote.textContent = "图例：红色虚线区域为老校区旧址。4号教学楼于2009年拆除，但今日仍有用电记录。";
-    }
-    setText(el.navContact, "找到我们");
+    setText(el.navContact, "联系我们");
     advanceStage(4);
-    queueToast("校史档案：检测到一条未登记的建筑物记录。", 6800);
-    flashScreen(false, 340);
+    queueToast("档案室：检索到一份未公开的内部说明。", 4400);
+    flashScreen(false, 280);
     audio.whisper();
   }
 
   /* -------------------------------------------------------
-     7. Descent + finale
+     7. Finale
      ------------------------------------------------------- */
-  function updateDescent() {
-    if (!descent) return;
-    const p = stickyProgress(descent);
-    let phase = 0;
-    if (p >= 0.78) phase = 3;
-    else if (p >= 0.53) phase = 2;
-    else if (p >= 0.27) phase = 1;
-
-    if (phase !== Number(descent.dataset.phase)) {
-      descent.dataset.phase = String(phase);
-      if (phase !== flags.descentPhase) {
-        flags.descentPhase = phase;
-        if (phase === 1) audio.stageCue(4);
-        if (phase === 2) audio.whisper();
-        if (phase === 3) flashScreen(false, 280);
-      }
-    }
-
-    if (phase >= 2) advanceStage(5);
-    if (el.descentSteps) {
-      const steps = 41 + Math.round(p * 164);
-      setText(el.descentSteps, String(steps));
-    }
-    if (el.floorNumber) {
-      // It never becomes a different floor.
-      const floor = p > 0.7 ? "4F" : "4F";
-      if (el.floorNumber.textContent !== floor) el.floorNumber.textContent = floor;
-    }
-  }
-
   let faceHoldTimer = 0;
   function updateFinale() {
     if (!finale || state.endingTriggered) return;
@@ -990,12 +902,11 @@
      ------------------------------------------------------- */
   function ghostLabelFor(section) {
     if (section === "home") return "首页";
-    if (section === "news") return state.stage >= 2 ? "校园旧闻" : "校园新闻";
-    if (section === "notices") return state.stage >= 3 ? "未读通知" : "通知公告";
-    if (section === "campus") return flags.campusWatch ? "校园监控" : "校园风光";
-    if (section === "history") return flags.historyDeep ? "历史沿革 → 四号教学楼" : "历史沿革";
-    if (section === "descent") return "四号教学楼 4F";
-    if (section === "finale") return "高三（3）班";
+    if (section === "news") return "校园新闻";
+    if (section === "notices") return "通知公告";
+    if (section === "campus") return flags.campusWatch ? "校园监控" : "校园影像";
+    if (section === "history") return flags.historyDeep ? "专注教育档案" : "学校概况";
+    if (section === "finale") return "高三（2）班";
     return "首页";
   }
 
@@ -1005,7 +916,7 @@
 
     if (el.ghostBar) {
       const visible = state.started && !state.endingTriggered && y > 380 &&
-        active !== "descent" && active !== "finale" && !document.body.classList.contains("finished");
+        active !== "finale" && !document.body.classList.contains("finished");
       el.ghostBar.classList.toggle("is-visible", visible);
       el.ghostBar.setAttribute("aria-hidden", String(!visible));
     }
@@ -1051,40 +962,34 @@
     if (active === "notices") advanceStage(2);
     if (active === "campus") advanceStage(3);
     if (active === "history") advanceStage(4);
-    if (active === "descent" || active === "finale") advanceStage(5);
+    if (active === "finale") advanceStage(5);
 
     const news = $("#news");
     const notices = $("#notices");
 
-    if (news && !flags.newsLate && sectionProgress(news) > 0.53) {
+    if (news && !flags.newsLate && sectionProgress(news) > 0.48) {
       triggerNewsLate();
     }
-    if (notices && !flags.noticeLate && sectionProgress(notices) > 0.52) {
+    if (notices && !flags.noticeLate && sectionProgress(notices) > 0.5) {
       triggerNoticeLate();
     }
-    if (el.campusPage && !flags.campusWatch && sectionProgress(el.campusPage) > 0.2) {
+    if (el.campusPage && !flags.campusWatch && sectionProgress(el.campusPage) > 0.3) {
       triggerCampusWatch();
     }
-    if (el.historyPage && !flags.historyDeep && sectionProgress(el.historyPage) > 0.34) {
+    if (el.historyPage && !flags.historyDeep && sectionProgress(el.historyPage) > 0.4) {
       triggerHistoryDeep();
     }
 
-    if (el.campusPage && flags.campusWatch) {
-      // Leave a little bloom of corruption in the page after the transformation.
-      const cp = sectionProgress(el.campusPage);
-      if (cp > 0.74) el.campusPage.classList.add("is-deep");
-    }
     if (el.historyPage && flags.historyDeep) {
       const hp = sectionProgress(el.historyPage);
-      if (hp > 0.72) el.historyPage.classList.add("is-ending");
+      if (hp > 0.74) el.historyPage.classList.add("is-ending");
     }
 
-    if ((active === "descent" || active === "finale") && !flags.enteredDeep) {
+    if (active === "finale" && !flags.enteredDeep) {
       flags.enteredDeep = true;
       clearToasts();
     }
 
-    updateDescent();
     updateFinale();
     updateChrome();
 
@@ -1094,8 +999,8 @@
 
     // Ambient grain / late-stage atmosphere.
     if (state.stage >= 3) {
-      const extraScan = active === "descent" || active === "finale" ? 0.07 : 0;
-      const p = active === "descent" ? stickyProgress(descent) : active === "finale" ? stickyProgress(finale) : 0;
+      const extraScan = active === "finale" ? 0.07 : 0;
+      const p = active === "finale" ? stickyProgress(finale) : 0;
       root.style.setProperty("--scan", String(Math.min(0.3, (state.stage >= 5 ? 0.15 : 0.08) + p * 0.08 + extraScan)));
     }
 
@@ -1158,9 +1063,8 @@
   const backTop = $("#backTop");
   backTop?.addEventListener("click", (e) => {
     e.preventDefault();
-    if (state.stage >= 4) flashScreen(false, 250);
     window.scrollTo({ top: 0, behavior: state.stage >= 3 ? "auto" : "smooth" });
-    queueToast(state.stage >= 4 ? "首页已经不是您离开时的样子了。" : "正在返回首页…", 3600);
+    queueToast("正在返回首页。", 2600);
   });
 
   document.addEventListener("click", (e) => {
@@ -1175,6 +1079,28 @@
     if (state.stage >= 2) flashScreen(false, 200);
   });
 
+  /* This is a linear archive. Do not let the facade's navigation jump the
+     reader past the story; allow them to move back to pages they have read. */
+  const storyOrder = ["home", "news", "notices", "campus", "history", "finale"];
+  document.addEventListener("click", (e) => {
+    const anchor = e.target.closest("a[href^='#']");
+    if (!anchor) return;
+    if (anchor.id === "backTop" || anchor.hasAttribute("data-dead") || anchor.hasAttribute("data-evidence")) return;
+    const hash = anchor.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const targetSectionEl = target.closest("[data-section]");
+    const targetSection = targetSectionEl?.dataset.section || (target.id === "homeFooter" ? "home" : null);
+    if (!targetSection) return;
+    const targetIndex = storyOrder.indexOf(targetSection);
+    const currentIndex = storyOrder.indexOf(state.activeSection);
+    if (targetIndex > currentIndex) {
+      e.preventDefault();
+      queueToast("该页面正在从历史存档中读取。请按时间顺序向下浏览。", 4000);
+    }
+  });
+
   const searchForm = $("#searchForm");
   const searchInput = $("#searchInput");
   searchForm?.addEventListener("submit", (e) => {
@@ -1185,120 +1111,53 @@
       queueToast("请输入搜索关键词。");
       return;
     }
-    if (/四楼|四号|四班|17.?41|41/i.test(q)) {
-      queueToast(`正在搜索“${q}”…`, 1800);
+    if (/抬头|林小满|高三.?2班|17.?41|41/i.test(q)) {
+      queueToast(`正在搜索“${q}”…`, 1700);
       window.setTimeout(() => {
-        queueToast("搜索结果：1 条。该结果位于四号教学楼 4F。", 6200);
-        flashScreen(state.stage >= 3, 320);
+        queueToast("搜索结果：1 条。记录状态：已归档，未公开。", 6200);
+        flashScreen(false, 260);
         audio.whisper();
-      }, 1900);
+      }, 1800);
     } else {
       queueToast(`未找到与“${q}”相关的结果。本站搜索索引建立于 2019-09-17 17:41:09 之前。`, 5600);
     }
-  });
-
-  /* keep navigation anchored to sections but update ghost chrome immediately */
-  $$(".main-nav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      window.setTimeout(() => queueUpdate(), 80);
-    });
   });
 
   /* -------------------------------------------------------
      11. Evidence modal
      ------------------------------------------------------- */
   const evidenceData = {
-    ceremony: {
-      image: "assets/news-ceremony.svg",
-      title: "2019年秋季开学典礼",
-      kicker: "校园影像 / 校园电视台",
-      caption: "拍摄于 2019 年 9 月 2 日。启智礼堂。",
-      meta: "档案编号：LJYZ-PH-0209"
-    },
-    sports: {
-      image: "assets/news-sports.svg",
-      title: "第41届田径运动会",
-      kicker: "校园影像 / 校园电视台",
-      caption: "拍摄于 2019 年 9 月 12 日。画面中外圈跑道未安排比赛项目。",
-      meta: "档案编号：LJYZ-PH-0341"
-    },
-    class: {
-      image: "assets/news-class.svg",
-      title: "高三（3）班 · 晚自习",
-      kicker: "校园影像 / 存档",
-      caption: "拍摄于 2019 年 9 月 15 日。后排靠窗座位在学籍名单中无对应姓名。",
-      meta: "档案编号：LJYZ-PH-0917"
-    },
-    gate: {
-      image: "assets/campus-gate.svg",
-      title: "校园正门",
-      kicker: "校园影像 / 校园风光",
-      caption: "拍摄于 2019 年 9 月 17 日 17:41。校门内侧第 41 块地砖上有折返脚印。",
-      meta: "档案编号：LJYZ-PH-0041"
-    },
-    science: {
-      image: "assets/news-science.svg",
-      title: "第十九届校园科技节",
-      kicker: "校园影像 / 校园电视台",
-      caption: "拍摄于 2019 年 9 月 10 日。照片中所有时钟均停在 17:41。",
-      meta: "档案编号：LJYZ-PH-0107"
+    classroom: {
+      image: "assets/photos/hero-classroom.jpg",
+      title: "高三（2）班 · 晚自习",
+      kicker: "档案照片 / 校园电视台",
+      caption: "拍摄于 2019-09-17 17:41。系统记录应到41人，画面中可见40人。",
+      meta: "档案编号：LJYZ-PH-20190917-41"
     },
     corridor: {
-      image: "assets/cctv-corridor.svg",
-      title: "四号教学楼 · 四层走廊",
-      kicker: "历史档案 / 未公开影像",
-      caption: "拍摄于 2009 年四号楼拆除前。原始文件名：DSC_0041_不要回头.jpg",
-      meta: "文件状态：已损坏",
-      dark: true
+      image: "assets/photos/corridor.jpg",
+      title: "教学楼走廊 · 放学后",
+      kicker: "校园影像 / 2019-09-17",
+      caption: "拍摄于 2019 年 9 月 17 日 17:32。走廊内没有学生。",
+      meta: "档案编号：LJYZ-PH-20190917-32"
     },
-    evacuation: {
-      image: "assets/news-class.svg",
-      title: "应急疏散演练现场",
-      kicker: "新闻配图 / 2019-09-17",
-      caption: "拍摄于 2019-09-17 17:41:09。画面中应有 41 人，实际拍摄到 42 人。",
-      meta: "原始文件已损坏 / 可用帧数 1",
-      dark: true
+    desks: {
+      image: "assets/photos/desk-detail.jpg",
+      title: "高三（2）班 · 最后一排",
+      kicker: "档案照片 / 校园电视台",
+      caption: "座位表：最后一排靠窗为林小满。拍摄时桌面为空。",
+      meta: "档案编号：LJYZ-PH-20190917-41B"
     },
-    classphoto: {
-      image: "assets/class-photo.svg",
-      title: "高三（3）班全体师生合影",
-      kicker: "班级合影 / 档案室扫描件",
-      caption: "拍摄于 2019-09-17 17:41。合影人数 42，学籍在册 41。第 42 人站在最后一排。",
-      meta: "扫描件编号：LJYZ-CLASS-03-41",
-      dark: true
+    cctv: {
+      image: "assets/photos/hero-classroom.jpg",
+      title: "CAM 02 / 高三（2）班",
+      kicker: "监控回放 / 校园网内部存档",
+      caption: "2019-09-17 17:41:09。原始录像已损坏，仅保留一帧静帧。系统记录与画面不一致。",
+      meta: "录像编号：CAM02-20190917-1741 / 可用帧数 1",
+      dark: true,
+      cctv: true
     }
   };
-
-  const feedData = [
-    {
-      image: "assets/campus-gate.svg",
-      title: "CAM 01 / 校园正门",
-      kicker: "监控回放 / 外网备份",
-      caption: "17:41:12 — 画面中仅有 1 人。该人员未在 17:42 之后的任何摄像机中出现。",
-      meta: "录像编号：CAM01-20190917-1741"
-    },
-    {
-      image: "assets/cctv-field.svg",
-      title: "CAM 02 / 操场",
-      kicker: "监控回放 / 外网备份",
-      caption: "检测到 8 个静止目标。全部面向四号教学楼四层。麦克风未采集到呼吸声。",
-      meta: "录像编号：CAM02-20190917-1742"
-    },
-    {
-      image: "assets/cctv-corridor.svg",
-      title: "CAM 03 / 四号教学楼 4F 走廊",
-      kicker: "监控回放 / 外网备份",
-      caption: "本段画面重复播放 41 次。每播放一次，走廊尽头的人就靠近一点。目前距离摄像机 3 米。",
-      meta: "录像编号：CAM03-20190917-1741 / 循环"
-    },
-    {
-      image: "assets/news-class.svg",
-      title: "CAM 04 / 高三（3）班",
-      kicker: "监控回放 / 外网备份",
-      caption: "教室内人数：41。学籍系统人数：40。请核对后排靠窗座位。",
-      meta: "录像编号：CAM04-20190917-1741"
-    }
-  ];
 
   const modal = $("#evidenceModal");
   const modalImage = $("#evidenceImage");
@@ -1316,7 +1175,7 @@
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     if (modalImage) {
-      modalImage.src = image || "assets/campus-gate.svg";
+      modalImage.src = image || "assets/photos/hero-classroom.jpg";
       modalImage.alt = title || "影像资料";
     }
     setText(modalKicker, kicker || "影像资料 / 校园电视台");
@@ -1346,23 +1205,12 @@
 
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-evidence]");
-    if (trigger) {
-      const key = trigger.getAttribute("data-evidence");
-      const data = evidenceData[key];
-      if (data) {
-        e.preventDefault();
-        openModal(data);
-      }
-      return;
-    }
-
-    const feed = e.target.closest("[data-feed]");
-    if (feed) {
+    if (!trigger) return;
+    const key = trigger.getAttribute("data-evidence");
+    const data = evidenceData[key];
+    if (data) {
       e.preventDefault();
-      if (!flags.campusWatch) triggerCampusWatch();
-      const idx = Number(feed.getAttribute("data-feed"));
-      const data = feedData[idx] || feedData[0];
-      openModal({ ...data, cctv: true, dark: true });
+      openModal(data);
     }
   });
 
@@ -1413,51 +1261,56 @@
         <p>请全体同学注意出行安全，按时返校。</p>
         <p class="notice-sign">临江市第一中学 办公室<br>2019年9月16日</p>`
     },
-    evening: {
+    policy: {
       dept: "教务处",
-      title: "关于调整高三年级晚自习时间的通知",
+      title: "关于开展“课堂抬头率”专项治理的通知",
       date: "2019-09-17",
-      reads: "2036",
+      reads: "2,037",
       body: `
-        <p>高三年级各班：</p>
-        <p>经学校研究决定，自9月17日起，高三年级晚自习结束时间调整为21:30。请各班班主任提醒学生按时离校，注意交通安全。</p>
-        <p>晚自习结束后，请关闭教室门窗及照明设备。如发现四号教学楼四层仍有灯光，请勿前往查看，并及时联系总务处。</p>
-        <p>特此通知。</p>
+        <p>高三年级各班、各班主任：</p>
+        <p>为进一步提升晚自习专注度，减少无关动作对学习效率的影响，经学校研究，决定在全校开展“课堂抬头率”专项治理。现将有关事项通知如下：</p>
+        <p>一、晚自习期间，学生除翻书、书写外，不得抬头、转头、看钟表或与他人对视。</p>
+        <p>二、课堂抬头率纳入班级量化考核。抬头一次扣班级量化分1分；同一晚自习抬头3次及以上者，全校通报，并安排至教室后排反省。</p>
+        <p>三、各班设“低头监督员”一名，负责记录异常抬头情况，每日放学前报教务处。</p>
+        <p>四、本通知自2019年9月17日起执行。</p>
+        <p>请各班认真组织学习，确保人人知晓、人人遵守。</p>
         <p class="notice-sign">临江市第一中学 教务处<br>2019年9月17日</p>`
     },
-    drill: {
-      dept: "保卫科",
-      title: "关于开展校园消防安全疏散演练的通知",
-      date: "2019-09-15",
-      reads: "1,842",
-      body: `
-        <p>各年级、各班：</p>
-        <p>为进一步提高师生应急避险能力，学校定于9月17日17:41开展校园消防安全疏散演练。请各班提前熟悉疏散路线，服从现场指挥。</p>
-        <p>演练期间请保持安静，不得乘坐电梯，不得返回教室取物。</p>
-        <p>如听到有人在队伍后方叫你的名字，请不要回头。</p>
-        <p class="notice-sign">临江市第一中学 保卫科<br>2019年9月15日</p>`
-    },
-    grant: {
-      dept: "政教处",
-      title: "关于2019年秋季国家助学金申报工作的通知",
-      date: "2019-09-12",
-      reads: "963",
-      body: `
-        <p>各位家长、同学：</p>
-        <p>2019年秋季国家助学金申报工作现已开始。请符合条件的同学于9月20日前向班主任提交申请材料，逾期不再受理。</p>
-        <p>学校将按照公开、公平、公正的原则组织评审，并将结果在校内公示。</p>
-        <p class="notice-sign">临江市第一中学 政教处<br>2019年9月12日</p>`
-    },
-    blackout: {
-      dept: "总务处",
-      title: "关于四号教学楼临时停电的情况说明",
+    inspection: {
+      dept: "教务处",
+      title: "关于9月17日晚自习纪律检查结果的通报",
       date: "2019-09-17",
       reads: "41",
       body: `
-        <p>9月17日下午17时41分，四号教学楼因线路故障临时停电。总务处立即组织人员抢修，于18时22分恢复供电。</p>
-        <p>停电期间，楼内照明及监控系统短暂中断。经核查，未发生人员受伤，亦未影响正常教学秩序。</p>
-        <p>请广大师生及家长不信谣、不传谣。</p>
-        <p class="notice-sign">临江市第一中学 总务处<br>2019年9月17日</p>`
+        <p>9月17日晚自习期间，教务处对各班课堂抬头情况进行了检查。现将结果通报如下：</p>
+        <p>一、高三（2）班应到41人，实到41人，课堂抬头率0.00%，提出表扬，并授予本月“零抬头示范班”称号。</p>
+        <p>二、检查期间，高三（2）班林小满同学累计抬头3次，经值周教师提醒仍未改正，影响课堂秩序。现取消其本月评优资格，并安排至教室后排反省。</p>
+        <p>三、请其他同学引以为戒，继续保持低头专注。</p>
+        <p class="notice-sign">临江市第一中学 教务处<br>2019年9月17日</p>`
+    },
+    statement: {
+      dept: "办公室",
+      title: "关于网传我校学生意外情况的说明",
+      date: "2019-09-17",
+      reads: "2,037",
+      body: `
+        <p>9月17日晚，有网民在社交平台发布“临江一中一名学生因被老师批评后坠楼”等信息。经核实，上述消息不实。</p>
+        <p>一、我校高三年级当天晚自习秩序正常，全体学生均已安全离校，无人员伤亡，无人员失踪。</p>
+        <p>二、学校高度重视学生心理健康，已安排心理教师对相关班级开展疏导。</p>
+        <p>三、请广大师生和家长不信谣、不传谣，共同维护校园稳定。对恶意传播不实信息者，学校保留追究法律责任的权利。</p>
+        <p class="notice-sign">临江市第一中学<br>2019年9月17日</p>`
+    },
+    schedule: {
+      dept: "教务处",
+      title: "关于调整高三年级晚自习时间的通知",
+      date: "2019-09-17",
+      reads: "1,806",
+      body: `
+        <p>高三年级各班：</p>
+        <p>经学校研究决定，自9月17日起，高三年级晚自习结束时间调整为21:30。请各班班主任提醒学生按时离校，注意交通安全。</p>
+        <p>晚自习结束后，请关闭教室门窗及照明设备。离开教室时，请保持低头，不要在走廊内停留。</p>
+        <p>特此通知。</p>
+        <p class="notice-sign">临江市第一中学 教务处<br>2019年9月17日</p>`
     },
     maintenance: {
       dept: "信息中心",
@@ -1466,19 +1319,9 @@
       reads: "0",
       body: `
         <p>为保障校园网稳定运行，信息中心计划于国庆假期进行服务器维护。维护期间，校园网站及监控系统将暂停访问。</p>
-        <p>如您在 17:41 之后仍能打开本页面，请立即关闭浏览器，并通知信息中心。</p>
-        <p>请勿尝试刷新。请勿尝试关闭本页面。</p>
+        <p>本页面的存档快照生成于2019年9月17日17:41:09。如您在快照生成之后仍能打开本页面，请勿刷新，也不要关闭窗口。</p>
+        <p>请保持当前页面开启，等待维护完成。</p>
         <p class="notice-sign">临江市第一中学 信息中心<br>2019年9月30日</p>`
-    },
-    empty: {
-      dept: "—",
-      title: "（此条记录无标题）",
-      date: "2019-09-17",
-      reads: "—",
-      body: `
-        <p>该通知没有正文。</p>
-        <p>但系统显示，它已经被您阅读。</p>
-        <p class="notice-sign">记录人：您<br>2019年9月17日</p>`
     }
   };
 
@@ -1488,7 +1331,7 @@
   const modalNoticeDate = $("#noticeDetailDate");
   const modalNoticeReads = $("#noticeDetailReads");
   const modalNoticeTrack = $("#noticeTrack");
-  let currentNoticeKey = "evening";
+  let currentNoticeKey = "policy";
 
   function selectNotice(key) {
     const data = noticeContent[key];
