@@ -367,6 +367,43 @@
       src.stop(t + 2.2);
     }
 
+    jumpSting() {
+      if (!this.enabled || !this.ctx) return;
+      const ctx = this.ctx;
+      const t = ctx.currentTime;
+
+      // short, sharp tape-burst
+      const noise = ctx.createBufferSource();
+      noise.buffer = this.makeNoiseBuffer(1.1);
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = "highpass";
+      noiseFilter.frequency.value = 980;
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.0001, t);
+      noiseGain.gain.linearRampToValueAtTime(0.19, t + 0.012);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
+      noise.connect(noiseFilter).connect(noiseGain).connect(this.master);
+      noise.start(t);
+      noise.stop(t + 0.65);
+
+      // low impact
+      const hit = ctx.createOscillator();
+      hit.type = "sawtooth";
+      hit.frequency.setValueAtTime(230, t);
+      hit.frequency.exponentialRampToValueAtTime(48, t + 0.34);
+      const hitFilter = ctx.createBiquadFilter();
+      hitFilter.type = "lowpass";
+      hitFilter.frequency.value = 720;
+      hitFilter.Q.value = 1.1;
+      const hitGain = ctx.createGain();
+      hitGain.gain.setValueAtTime(0.0001, t);
+      hitGain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+      hitGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+      hit.connect(hitFilter).connect(hitGain).connect(this.master);
+      hit.start(t);
+      hit.stop(t + 0.5);
+    }
+
     finalSting() {
       if (!this.enabled || !this.ctx) return;
       const ctx = this.ctx;
@@ -866,9 +903,19 @@
         } else if (phase === 3) {
           audio.stageCue(5);
         } else if (phase === 4) {
-          audio.whisper();
+          // Hard cut: no cross-fade, no warning. The face is already in the
+          // DOM; adding is-jumpscare only supplies the snap and impact.
           if (!flags.finaleFlash) {
             flags.finaleFlash = true;
+            finale.classList.add("is-jumpscare");
+            const finalFlash = $("#finaleFlash");
+            if (finalFlash && !prefersReducedMotion) {
+              finalFlash.classList.remove("is-flashing");
+              finalFlash.classList.add("is-jump");
+              window.setTimeout(() => finalFlash.classList.remove("is-jump"), 420);
+            }
+            window.setTimeout(() => finale.classList.remove("is-jumpscare"), 420);
+            audio.jumpSting();
           }
         }
       }

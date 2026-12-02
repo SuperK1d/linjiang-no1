@@ -1828,8 +1828,8 @@ body[data-stage="3"] .timeline-item--ghost { display: grid; }
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.14);
-  transition: opacity 2.2s var(--ease), transform 6s linear, visibility 2.2s;
+  transform: scale(1.035);
+  transition: none;
 }
 .finale__face img {
   width: 100%;
@@ -1847,9 +1847,17 @@ body[data-stage="3"] .timeline-item--ghost { display: grid; }
   mix-blend-mode: screen;
   animation: grainDrift .45s steps(2) infinite;
 }
-.finale[data-phase="3"] .finale__face { opacity: .14; visibility: visible; transform: scale(1.1); }
-.finale[data-phase="4"] .finale__face { opacity: 1; visibility: visible; transform: scale(1); }
+.finale[data-phase="3"] .finale__face { opacity: 0; visibility: hidden; }
+.finale[data-phase="4"] .finale__face { opacity: 1; visibility: visible; transform: scale(1); transition: none; }
 .finale[data-phase="4"] .finale__face img { animation: faceBreathe 5s ease-in-out infinite alternate; }
+.finale.is-jumpscare .finale__face { animation: jumpscareFace .32s steps(2) both; }
+@keyframes jumpscareFace {
+  0% { transform: scale(1.13) translate3d(-1%, 1.2%, 0); }
+  14% { transform: scale(1.045) translate3d(1.4%, -.8%, 0); }
+  28% { transform: scale(1.08) translate3d(-.8%, .7%, 0); }
+  42% { transform: scale(1.025) translate3d(.35%, -.25%, 0); }
+  100% { transform: scale(1); }
+}
 .finale[data-phase="4"] .finale__face::before {
   content: "";
   position: absolute;
@@ -1891,6 +1899,15 @@ body[data-stage="3"] .timeline-item--ghost { display: grid; }
 }
 .finale__flash { position: absolute; z-index: 15; inset: 0; pointer-events: none; background: #e8e2d2; opacity: 0; }
 .finale__flash.is-flashing { animation: finalFlash .8s steps(2) both; }
+.finale__flash.is-jump { animation: jumpFlash .32s steps(1) both; }
+@keyframes jumpFlash {
+  0% { opacity: .96; background: #f2eee2; }
+  8% { opacity: 0; }
+  15% { opacity: .72; background: #b24a43; }
+  21% { opacity: 0; }
+  30% { opacity: .25; background: #f2eee2; }
+  38%, 100% { opacity: 0; }
+}
 @keyframes finalFlash {
   0% { opacity: 0; }
   8% { opacity: .92; }
