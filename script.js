@@ -32,6 +32,7 @@
     newsLate: false,
     noticeLate: false,
     campusWatch: false,
+    secondGaze: false,
     historyDeep: false,
     finalePhase: -1,
     finaleFlash: false
@@ -93,14 +94,10 @@
   }
 
   const flashEl = $("#fxFlash");
-  function flashScreen(red = false, duration = 480) {
-    if (!flashEl || prefersReducedMotion) return;
-    flashEl.classList.remove("is-flashing", "is-red");
-    // restart the keyframe
-    void flashEl.offsetWidth;
-    if (red) flashEl.classList.add("is-red");
-    flashEl.classList.add("is-flashing");
-    window.setTimeout(() => flashEl.classList.remove("is-flashing", "is-red"), duration);
+  function flashScreen() {
+    // The archive has no screen flashes while browsing. Transitions are carried
+    // by the copy, the scroll and the audio instead.
+    if (flashEl) flashEl.classList.remove("is-flashing", "is-red");
   }
 
   function setText(el, text) {
@@ -766,7 +763,7 @@
 
     advanceStage(3);
     flashScreen(false, 300);
-    queueToast("系统记录：今日出现 1 次抬头。", 4200);
+    queueToast("系统记录：检测到第 1 次抬头。", 4200);
   }
 
   function triggerCampusWatch() {
@@ -787,14 +784,23 @@
     audio.whisper();
   }
 
+  function triggerSecondGaze() {
+    if (flags.secondGaze) return;
+    flags.secondGaze = true;
+    const alert = $("#gazeAlert");
+    if (alert) alert.hidden = false;
+    queueToast("系统记录：检测到第 2 次抬头。", 4600);
+    audio.whisper();
+  }
+
   function triggerHistoryDeep() {
     if (flags.historyDeep) return;
     flags.historyDeep = true;
     el.historyPage?.classList.add("is-deep");
     setText(el.navContact, "联系我们");
     advanceStage(4);
+    if (!flags.secondGaze) triggerSecondGaze();
     queueToast("档案室：检索到一份未公开的内部说明。", 4400);
-    flashScreen(false, 280);
     audio.whisper();
   }
 
@@ -981,6 +987,9 @@
     if (el.campusPage && !flags.campusWatch && sectionProgress(el.campusPage) > 0.48) {
       triggerCampusWatch();
     }
+    if (el.campusPage && flags.campusWatch && !flags.secondGaze && sectionProgress(el.campusPage) > 0.55) {
+      triggerSecondGaze();
+    }
     if (el.historyPage && !flags.historyDeep && sectionProgress(el.historyPage) > 0.4) {
       triggerHistoryDeep();
     }
@@ -1166,6 +1175,13 @@
       kicker: "校园影像 / 校园电视台",
       caption: "拍摄于 2019 年 9 月 16 日。午休结束后，教室里还没有人回来。",
       meta: "档案编号：LJYZ-PH-20190916-27"
+    },
+    reading: {
+      image: "assets/photos/morning-reading.jpg",
+      title: "高三（2）班 · 早读",
+      kicker: "档案照片 / 校园电视台",
+      caption: "拍摄于 2019-09-17 07:40。全校统一站立早读，声音要盖过隔壁班。",
+      meta: "档案编号：LJYZ-PH-20190917-0740"
     },
     library: {
       image: "assets/photos/library.jpg",
