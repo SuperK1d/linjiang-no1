@@ -734,6 +734,11 @@
     setText(el.noticeTip, "校园网提醒：本页通知存在 2 条修订记录，原始版本已被替换。");
     setText(el.systemStatus, "异常");
     setText(el.gazeCount, "1");
+    const systemDetail = $("#systemDetail");
+    if (systemDetail) {
+      systemDetail.innerHTML = '课堂抬头率监测已接入 · 当前检测到 <b id="gazeCount">1</b> 次抬头';
+      el.gazeCount = $("#gazeCount");
+    }
     setText(el.unknownVisitors, "1");
     setText(el.noticeOnline, "1");
 
@@ -973,7 +978,7 @@
     if (notices && !flags.noticeLate && sectionProgress(notices) > 0.5) {
       triggerNoticeLate();
     }
-    if (el.campusPage && !flags.campusWatch && sectionProgress(el.campusPage) > 0.3) {
+    if (el.campusPage && !flags.campusWatch && sectionProgress(el.campusPage) > 0.48) {
       triggerCampusWatch();
     }
     if (el.historyPage && !flags.historyDeep && sectionProgress(el.historyPage) > 0.4) {
@@ -1148,6 +1153,20 @@
       caption: "座位表：最后一排靠窗为林小满。拍摄时桌面为空。",
       meta: "档案编号：LJYZ-PH-20190917-41B"
     },
+    library: {
+      image: "assets/photos/library.jpg",
+      title: "图书馆 · 午后",
+      kicker: "校园影像 / 校园电视台",
+      caption: "拍摄于 2019 年 9 月 16 日。九月新书上架，靠窗的位置已经坐满。",
+      meta: "档案编号：LJYZ-PH-20190916-12"
+    },
+    sports: {
+      image: "assets/photos/sports.jpg",
+      title: "操场 · 放学后",
+      kicker: "校园影像 / 校园电视台",
+      caption: "拍摄于 2019 年 9 月 17 日。第41届秋季运动会的报名表贴在体育组门口。",
+      meta: "档案编号：LJYZ-PH-20190917-08"
+    },
     cctv: {
       image: "assets/photos/hero-classroom.jpg",
       title: "CAM 02 / 高三（2）班",
@@ -1261,6 +1280,44 @@
         <p>请全体同学注意出行安全，按时返校。</p>
         <p class="notice-sign">临江市第一中学 办公室<br>2019年9月16日</p>`
     },
+    sports: {
+      dept: "体育组",
+      title: "关于举办第41届秋季田径运动会的通知",
+      date: "2019-09-17",
+      reads: "1,326",
+      body: `
+        <p>各年级、各班：</p>
+        <p>为全面展示我校学生精神风貌，学校定于2019年10月12日至13日举行第41届秋季田径运动会。现将有关事项通知如下：</p>
+        <p>一、比赛地点：学校田径场。</p>
+        <p>二、报名时间：9月18日至9月24日，以班级为单位报体育组。</p>
+        <p>三、开幕式于10月12日上午8:00举行，请各班提前20分钟到场。</p>
+        <p>四、请各班做好安全教育和后勤保障工作，合理安排训练时间。</p>
+        <p class="notice-sign">临江市第一中学 体育组<br>2019年9月17日</p>`
+    },
+    cafeteria: {
+      dept: "总务处",
+      title: "关于校园食堂二楼新窗口试营业的通知",
+      date: "2019-09-16",
+      reads: "1,108",
+      body: `
+        <p>各位师生：</p>
+        <p>为丰富校园餐饮，食堂二楼“面食窗口”将于9月18日试营业，供应牛肉面、番茄鸡蛋面、馄饨等。</p>
+        <p>试营业时间：每日11:30—13:00，17:00—18:30。</p>
+        <p>请师生有序排队，按需取餐，杜绝浪费。试营业期间欢迎提出意见。</p>
+        <p class="notice-sign">临江市第一中学 总务处<br>2019年9月16日</p>`
+    },
+    library: {
+      dept: "图书馆",
+      title: "关于图书馆九月新书上架的通知",
+      date: "2019-09-15",
+      reads: "864",
+      body: `
+        <p>各位读者：</p>
+        <p>九月新书已上架，包括《乡土中国》《平凡的世界》《时间简史》《人类简史》等，共计126册，欢迎师生借阅。</p>
+        <p>开放时间：周一至周五 8:00—21:00；周六 9:00—17:00。</p>
+        <p>请爱护图书，按时归还。需要续借的同学可在借阅台办理。</p>
+        <p class="notice-sign">临江市第一中学 图书馆<br>2019年9月15日</p>`
+    },
     policy: {
       dept: "教务处",
       title: "关于开展“课堂抬头率”专项治理的通知",
@@ -1331,7 +1388,7 @@
   const modalNoticeDate = $("#noticeDetailDate");
   const modalNoticeReads = $("#noticeDetailReads");
   const modalNoticeTrack = $("#noticeTrack");
-  let currentNoticeKey = "policy";
+  let currentNoticeKey = "sports";
 
   function selectNotice(key) {
     const data = noticeContent[key];
@@ -1354,6 +1411,7 @@
   $$(".notice-row").forEach((row) => {
     row.addEventListener("click", () => selectNotice(row.dataset.notice));
   });
+  selectNotice("sports");
 
   /* -------------------------------------------------------
      13. Counter animation / reveals

@@ -71,9 +71,9 @@ python -m http.server 8765
 ## 本次改版
 
 - 删除了四号教学楼、楼梯、多路监控、失踪人员等分散支线，只保留“抬头率政策 → 林小满事件 → 学校掩盖 → 厉鬼”这一条故事线。
-- 首页、新闻、公告、影像和校史档案全部重写，让前文为最后的“你终于抬头了”服务。
+- 补回了校园日常：一中一日、26个社团、食堂、图书馆、秋季运动会、校史概览和校园服务。首页新闻、公告默认内容和更多新闻都以日常为主，抬头率退成藏在其中一条线。
 - 顶部导航不再允许从开头直接跳到后面的章节；已读章节可以返回。
-- 用真实的空教室、走廊摄影替换了原来的插画，统一为低饱和、档案照片的视觉风格。
+- 用真实的空教室、走廊、图书馆和操场摄影替换了原来的插画，统一为低饱和、档案照片的视觉风格。
 - 保留了最后一幕直接出现鬼脸的跳杀，不做渐变。
 
 ---
@@ -91,6 +91,8 @@ python -m http.server 8765
     - `photos/hero-classroom.jpg`
     - `photos/corridor.jpg`
     - `photos/desk-detail.jpg`
+    - `photos/library.jpg`
+    - `photos/sports.jpg`
   - `preview.png`（首页预览）
 - 建议全屏、1440×900 以上浏览；手机端也有独立适配。
 
@@ -100,6 +102,8 @@ python -m http.server 8765
 
 - 教室：[Pexels photo 35683089](https://www.pexels.com/photo/35683089/)
 - 走廊：[Pexels photo 39126543](https://www.pexels.com/photo/39126543/)
+- 图书馆：[Pexels photo 37340932](https://www.pexels.com/photo/37340932/)
+- 操场：[Pexels photo 13214982](https://www.pexels.com/photo/13214982/)
 
 鬼脸 `assets/face.svg` 为本项目手绘素材。
 
