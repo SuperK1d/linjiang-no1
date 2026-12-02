@@ -100,6 +100,16 @@
     if (flashEl) flashEl.classList.remove("is-flashing", "is-red");
   }
 
+  function campusSwitchFlash() {
+    // One intentional exception: the hard cut from the photo gallery into the
+    // surveillance feed. Neutral light, never red.
+    if (!flashEl || prefersReducedMotion) return;
+    flashEl.classList.remove("is-flashing", "is-red");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("is-flashing");
+    window.setTimeout(() => flashEl.classList.remove("is-flashing", "is-red"), 520);
+  }
+
   function setText(el, text) {
     if (!el) return;
     if (el.textContent !== text) el.textContent = text;
@@ -365,36 +375,153 @@
       const ctx = this.ctx;
       const t = ctx.currentTime;
 
-      // short, sharp tape-burst
-      const noise = ctx.createBufferSource();
-      noise.buffer = this.makeNoiseBuffer(1.1);
-      const noiseFilter = ctx.createBiquadFilter();
-      noiseFilter.type = "highpass";
-      noiseFilter.frequency.value = 980;
-      const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.0001, t);
-      noiseGain.gain.linearRampToValueAtTime(0.19, t + 0.012);
-      noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
-      noise.connect(noiseFilter).connect(noiseGain).connect(this.master);
-      noise.start(t);
-      noise.stop(t + 0.65);
+      // Everything is compressed together so the sting hits hard without
+      // turning into a clipped, painful mess.
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -20;
+      comp.knee.value = 10;
+      comp.ratio.value = 8;
+      comp.attack.value = 0.002;
+      comp.release.value = 0.25;
+      comp.connect(this.master);
 
-      // low impact
+      // 1. the first crack: a high, dry tape transient
+      const crack = ctx.createBufferSource();
+      crack.buffer = this.makeNoiseBuffer(0.8);
+      const crackFilter = ctx.createBiquadFilter();
+      crackFilter.type = "highpass";
+      crackFilter.frequency.value = 1500;
+      const crackGain = ctx.createGain();
+      crackGain.gain.setValueAtTime(0.0001, t);
+      crackGain.gain.linearRampToValueAtTime(0.3, t + 0.008);
+      crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      crack.connect(crackFilter).connect(crackGain).connect(comp);
+      crack.start(t);
+      crack.stop(t + 0.28);
+
+      // 2. low body: a saw impact that drops into the floor
       const hit = ctx.createOscillator();
       hit.type = "sawtooth";
-      hit.frequency.setValueAtTime(230, t);
-      hit.frequency.exponentialRampToValueAtTime(48, t + 0.34);
+      hit.frequency.setValueAtTime(210, t);
+      hit.frequency.exponentialRampToValueAtTime(38, t + 0.4);
       const hitFilter = ctx.createBiquadFilter();
       hitFilter.type = "lowpass";
-      hitFilter.frequency.value = 720;
+      hitFilter.frequency.value = 540;
       hitFilter.Q.value = 1.1;
       const hitGain = ctx.createGain();
       hitGain.gain.setValueAtTime(0.0001, t);
-      hitGain.gain.linearRampToValueAtTime(0.14, t + 0.015);
-      hitGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
-      hit.connect(hitFilter).connect(hitGain).connect(this.master);
+      hitGain.gain.linearRampToValueAtTime(0.2, t + 0.012);
+      hitGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      hit.connect(hitFilter).connect(hitGain).connect(comp);
       hit.start(t);
-      hit.stop(t + 0.5);
+      hit.stop(t + 0.95);
+
+      // 3. sub drop, felt more than heard
+      const sub = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(92, t);
+      sub.frequency.exponentialRampToValueAtTime(24, t + 1.4);
+      subGain.gain.setValueAtTime(0.0001, t);
+      subGain.gain.linearRampToValueAtTime(0.18, t + 0.03);
+      subGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      sub.connect(subGain).connect(comp);
+      sub.start(t);
+      sub.stop(t + 1.55);
+
+      // 4. a distorted, human-adjacent scream: two detuned saws, a fast
+      //    vibrato and a soft overdrive
+      const scream = ctx.createOscillator();
+      scream.type = "sawtooth";
+      scream.frequency.setValueAtTime(760, t);
+      scream.frequency.exponentialRampToValueAtTime(340, t + 0.8);
+      const screamB = ctx.createOscillator();
+      screamB.type = "sawtooth";
+      screamB.frequency.setValueAtTime(1140, t);
+      screamB.frequency.exponentialRampToValueAtTime(505, t + 0.72);
+      screamB.detune.value = 11;
+
+      const vibrato = ctx.createOscillator();
+      vibrato.type = "sine";
+      vibrato.frequency.value = 21;
+      const vibratoGain = ctx.createGain();
+      vibratoGain.gain.value = 72;
+      vibrato.connect(vibratoGain);
+      vibratoGain.connect(scream.frequency);
+      vibratoGain.connect(screamB.frequency);
+
+      const screamMix = ctx.createGain();
+      screamMix.gain.value = 0.5;
+      const shaper = ctx.createWaveShaper();
+      const curve = new Float32Array(1024);
+      for (let i = 0; i < curve.length; i += 1) {
+        const x = (i / (curve.length - 1)) * 2 - 1;
+        curve[i] = Math.tanh(x * 5.5);
+      }
+      shaper.curve = curve;
+      shaper.oversample = "2x";
+      const screamFilter = ctx.createBiquadFilter();
+      screamFilter.type = "bandpass";
+      screamFilter.frequency.value = 760;
+      screamFilter.Q.value = 1.2;
+      const screamGain = ctx.createGain();
+      screamGain.gain.setValueAtTime(0.0001, t);
+      screamGain.gain.linearRampToValueAtTime(0.14, t + 0.018);
+      screamGain.gain.setValueAtTime(0.12, t + 0.35);
+      screamGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+      scream.connect(screamMix);
+      screamB.connect(screamMix);
+      screamMix.connect(shaper).connect(screamFilter).connect(screamGain).connect(comp);
+      scream.start(t);
+      screamB.start(t);
+      vibrato.start(t);
+      scream.stop(t + 1.0);
+      screamB.stop(t + 1.0);
+      vibrato.stop(t + 1.0);
+
+      // 5. a thin metallic cluster, like the room itself ringing
+      [1830, 2210, 2680].forEach((freq, index) => {
+        const ring = ctx.createOscillator();
+        const ringGain = ctx.createGain();
+        ring.type = index === 1 ? "triangle" : "sine";
+        ring.frequency.setValueAtTime(freq, t);
+        ring.frequency.exponentialRampToValueAtTime(freq * 0.86, t + 0.45);
+        ringGain.gain.setValueAtTime(0.0001, t);
+        ringGain.gain.linearRampToValueAtTime(0.032 / (index + 1), t + 0.01);
+        ringGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+        ring.connect(ringGain).connect(comp);
+        ring.start(t);
+        ring.stop(t + 0.6);
+      });
+
+      // 6. a long, descending tape tail so the scare does not simply stop
+      const tail = ctx.createBufferSource();
+      tail.buffer = this.makeNoiseBuffer(1.8);
+      const tailFilter = ctx.createBiquadFilter();
+      tailFilter.type = "bandpass";
+      tailFilter.frequency.setValueAtTime(1500, t + 0.12);
+      tailFilter.frequency.exponentialRampToValueAtTime(170, t + 1.7);
+      tailFilter.Q.value = 0.8;
+      const tailGain = ctx.createGain();
+      tailGain.gain.setValueAtTime(0.0001, t + 0.12);
+      tailGain.gain.linearRampToValueAtTime(0.1, t + 0.2);
+      tailGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+      tail.connect(tailFilter).connect(tailGain).connect(comp);
+      tail.start(t + 0.12);
+      tail.stop(t + 1.9);
+
+      // 7. a second, quieter impact half a beat later
+      const second = ctx.createOscillator();
+      const secondGain = ctx.createGain();
+      second.type = "sine";
+      second.frequency.setValueAtTime(74, t + 0.11);
+      second.frequency.exponentialRampToValueAtTime(30, t + 0.55);
+      secondGain.gain.setValueAtTime(0.0001, t + 0.11);
+      secondGain.gain.linearRampToValueAtTime(0.12, t + 0.125);
+      secondGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+      second.connect(secondGain).connect(comp);
+      second.start(t + 0.11);
+      second.stop(t + 0.75);
     }
 
     finalSting() {
@@ -762,8 +889,9 @@
     }
 
     advanceStage(3);
-    flashScreen(false, 300);
-    queueToast("系统记录：检测到第 1 次抬头。", 4200);
+    const firstGazeAlert = $("#gazeAlertFirst");
+    if (firstGazeAlert) firstGazeAlert.hidden = false;
+    queueToast("系统记录：检测到第 1 次抬头。", 5200);
   }
 
   function triggerCampusWatch() {
@@ -780,6 +908,7 @@
     if (el.galleryStatus) el.galleryStatus.innerHTML = "<i></i> 信号已接入";
     setText(el.navCampus, "校园监控");
     advanceStage(4);
+    campusSwitchFlash();
     queueToast("监控服务已连接。正在读取 2019-09-17 的备份影像。", 4400);
     audio.whisper();
   }
