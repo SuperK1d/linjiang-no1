@@ -1814,6 +1814,7 @@
       const src = image.getAttribute("data-src");
       if (!src) return;
       image.removeAttribute("data-src");
+      image.loading = "eager";
       image.src = src;
     };
     if (!("IntersectionObserver" in window)) {
