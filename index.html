@@ -174,7 +174,8 @@
           </div>
         </div>
         <aside class="home-main__right">
-          <div class="section-head section-head--aside"><div class="section-head__title"><span class="section-mark"></span><h2>通知公告</h2><em>NOTICE</em></div><a href="#notices" class="section-more">更多 <span>→</span></a></div>
+          <div class="section-head section-head--aside"><div class="section-head__title"><span class="section-mark"></span><h2>通知公告</h2><span class="head-alert-dot" aria-hidden="true"></span><em>NOTICE</em></div><a href="#notices" class="section-more">更多 <span>→</span></a></div>
+          <p class="notice-click-hint"><span class="red-dot" aria-hidden="true"></span>点击标题查看全文</p>
           <ul class="notice-list">
             <li><a href="#notices"><span class="notice-tag">置顶</span><span class="notice-title">关于2019年国庆节放假安排的通知</span><time datetime="2019-09-16">09-16</time></a></li>
             <li><a href="#notices"><span class="notice-title">关于高三年级“激情早读”量化评比结果的通报</span><time datetime="2019-09-17">09-17</time></a></li>
@@ -327,6 +328,7 @@
         <div class="wrap page-body">
           <div class="notice-layout">
             <section class="notice-table-wrap">
+              <div class="notice-guide"><span class="red-dot" aria-hidden="true"></span><p>点击任意标题，查看通知全文</p><span class="notice-guide__arrow" aria-hidden="true">↓</span></div>
               <div class="table-head"><span class="col-title">标 题</span><span class="col-dept">发布部门</span><span class="col-date">发布日期</span><span class="col-reads">阅读</span></div>
               <div class="notice-table" id="noticeTable">
                 <button class="notice-row" type="button" data-notice="holiday"><span class="col-title"><i class="notice-pin">置顶</i>关于2019年国庆节放假安排的通知</span><span class="col-dept">办公室</span><span class="col-date">09-16</span><span class="col-reads">1,204</span></button>
@@ -575,6 +577,12 @@
             <p data-final-phase="4"><small>第 3 次抬头 · 已记录</small>你终于抬头了。</p>
           </div>
           <div class="finale__flash" id="finaleFlash"></div>
+          <div class="finale__scroll-guide" id="finaleGuide" aria-hidden="true">
+            <span class="finale__guide-arrow">↓</span>
+            <span class="finale__guide-label">向下滚动继续</span>
+            <span class="finale__guide-track"><i id="finaleGuideFill"></i></span>
+            <span class="finale__guide-pct" id="finaleGuidePct">0%</span>
+          </div>
           <div class="finale__end" id="finaleEnd" aria-hidden="true">
             <div class="finale__end-inner">
               <div class="end-crest" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#9d2429" stroke-width="1.2"/><circle cx="50" cy="50" r="42" fill="none" stroke="#9d2429" stroke-width=".5" opacity=".4"/><text x="50" y="60" text-anchor="middle" font-family="STZhongsong, SimSun, serif" font-size="27" fill="#9d2429">一中</text><text x="50" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.2" letter-spacing="1.6" fill="#9d2429">1954</text></svg></div>

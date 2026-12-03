@@ -34,6 +34,7 @@
     campusWatch: false,
     secondGaze: false,
     historyDeep: false,
+    finaleHint: false,
     finalePhase: -1,
     finaleFlash: false
   };
@@ -940,6 +941,10 @@
   function updateFinale() {
     if (!finale || state.endingTriggered) return;
     const p = stickyProgress(finale);
+    const guideFill = $("#finaleGuideFill");
+    const guidePct = $("#finaleGuidePct");
+    if (guideFill) guideFill.style.width = `${clamp(p, 0, 1) * 100}%`;
+    if (guidePct) setText(guidePct, `${Math.round(clamp(p, 0, 1) * 100)}%`);
     let phase = 0;
     if (p >= 0.72) phase = 4;
     else if (p >= 0.54) phase = 3;
@@ -1131,6 +1136,14 @@
     if (active === "finale" && !flags.enteredDeep) {
       flags.enteredDeep = true;
       clearToasts();
+    }
+    if (active === "finale" && !flags.finaleHint) {
+      flags.finaleHint = true;
+      window.setTimeout(() => {
+        if (state.activeSection === "finale" && flags.finalePhase < 4) {
+          queueToast("继续向下滚动。画面还没有结束。", 4600);
+        }
+      }, 350);
     }
 
     updateFinale();
