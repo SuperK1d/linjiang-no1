@@ -1807,7 +1807,31 @@
   /* -------------------------------------------------------
      15. Boot
      ------------------------------------------------------- */
+  function initDeferredImages() {
+    const deferred = $$("img[data-src]");
+    if (!deferred.length) return;
+    const reveal = (image) => {
+      const src = image.getAttribute("data-src");
+      if (!src) return;
+      image.removeAttribute("data-src");
+      image.src = src;
+    };
+    if (!("IntersectionObserver" in window)) {
+      deferred.forEach(reveal);
+      return;
+    }
+    const observer = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        instance.unobserve(entry.target);
+      });
+    }, { root: null, rootMargin: "80px 0px", threshold: 0.01 });
+    deferred.forEach((image) => observer.observe(image));
+  }
+
   function boot() {
+    initDeferredImages();
     applyStage(0, true);
     updateSoundButton(false);
     startTimeFlicker();
