@@ -3309,3 +3309,101 @@ body[data-stage="3"] .page-campus .gallery-desc { color: #aaa69b; }
   .entry-grain, .fx-grain, .finale__static, .finale__face-noise { display: none; }
   .hero__media img { animation: none; }
 }
+
+/* =========================================================
+   23. FINAL RED TYPE — 陆陈浩
+   ========================================================= */
+.finale__chant {
+  position: absolute;
+  z-index: 3;
+  inset: -16%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #9f2428;
+  opacity: 0;
+  visibility: hidden;
+  transform: rotate(-6deg) scale(1.08);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.finale__chant span {
+  display: block;
+  white-space: nowrap;
+  color: #a52b2d;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.6vw, 23px);
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: .09em;
+  opacity: .13;
+}
+.finale__chant span:nth-child(even) { opacity: .09; }
+.finale[data-phase="3"] .finale__chant {
+  opacity: 1;
+  visibility: visible;
+  animation: chantDrift 22s linear infinite;
+}
+.finale[data-phase="4"] .finale__chant {
+  opacity: 0;
+  visibility: hidden;
+}
+.finale[data-phase="3"] .finale__copy p[data-final-phase="3"] {
+  color: #c43b38;
+  font-size: clamp(22px, 2.7vw, 34px);
+  font-weight: 500;
+  text-shadow: 0 0 18px rgba(150, 25, 25, .5), 0 2px 20px rgba(0, 0, 0, .95);
+}
+.finale[data-phase="4"] .finale__copy p[data-final-phase="4"] {
+  color: #d02d33;
+  font-size: clamp(44px, 6.4vw, 92px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: .06em;
+  text-shadow: 0 0 34px rgba(150, 12, 18, .72), 0 3px 24px rgba(0, 0, 0, .98);
+  animation: finalTextSlam .28s steps(2) both, finalTextShake .14s .28s steps(2) 7;
+}
+.finale[data-phase="4"] .finale__copy p[data-final-phase="4"] small {
+  color: rgba(218, 115, 109, .82);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: .16em;
+}
+@keyframes chantDrift {
+  0% { transform: rotate(-6deg) scale(1.08) translate3d(-1.2%, 0, 0); }
+  50% { transform: rotate(-5.4deg) scale(1.1) translate3d(1.2%, -1%, 0); }
+  100% { transform: rotate(-6deg) scale(1.08) translate3d(-1.2%, 0, 0); }
+}
+@keyframes finalTextSlam {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(1.22); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes finalTextShake {
+  0%, 100% { transform: translate(-50%, 0); }
+  20% { transform: translate(calc(-50% - 2px), 1px) rotate(-.2deg); }
+  40% { transform: translate(calc(-50% + 2px), -1px) rotate(.2deg); }
+  60% { transform: translate(calc(-50% - 1px), 1px); }
+  80% { transform: translate(calc(-50% + 1px), 0); }
+}
+
+@media (max-width: 720px) {
+  .finale__chant { inset: -18%; }
+  .finale__chant span { font-size: 16px; line-height: 2.1; }
+  .finale[data-phase="3"] .finale__copy p[data-final-phase="3"] { font-size: clamp(24px, 7.2vw, 31px); }
+  .finale[data-phase="4"] .finale__copy p[data-final-phase="4"] {
+    font-size: clamp(31px, 10.2vw, 47px);
+    line-height: 1.25;
+    letter-spacing: .04em;
+  }
+  .finale[data-phase="4"] .finale__copy p[data-final-phase="4"] small { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale__chant,
+  .finale[data-phase="3"] .finale__chant,
+  .finale[data-phase="4"] .finale__copy p[data-final-phase="4"] {
+    animation: none !important;
+  }
+}
