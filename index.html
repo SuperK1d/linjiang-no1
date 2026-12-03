@@ -8,6 +8,14 @@
   <title>临江市第一中学</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%239d2429'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23f2e7d2' stroke-width='1.2'/%3E%3Ctext x='32' y='40' font-size='23' text-anchor='middle' fill='%23f5ead7' font-family='SimSun,serif'%3E一%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/photos/hero-classroom.webp" type="image/webp" fetchpriority="high">
+  <script>
+    document.addEventListener("error", function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== "IMG" || !/\.webp(?:[?#]|$)/.test(image.src)) return;
+      image.src = image.src.replace(/\.webp([?#]|$)/, ".jpg$1");
+    }, true);
+  </script>
 </head>
 <body class="is-locked">
 
@@ -114,7 +122,7 @@
 
     <main id="main">
       <section class="hero" id="home" data-section="home" data-label="首页">
-        <div class="hero__media"><img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室" draggable="false"></div>
+        <div class="hero__media"><img src="assets/photos/hero-classroom.webp" alt="高三（2）班教室" draggable="false" width="1600" height="1149" loading="eager" decoding="async" fetchpriority="high"></div>
         <div class="hero__wash" aria-hidden="true"></div><div class="hero__grid" aria-hidden="true"></div>
         <div class="wrap hero__content">
           <p class="hero__eyebrow"><span>全国文明校园</span><span>省级示范性普通高中</span></p>
@@ -165,12 +173,12 @@
         <div class="home-main__left">
           <div class="section-head"><div class="section-head__title"><span class="section-mark"></span><h2>校园新闻</h2><em>CAMPUS NEWS</em></div><a href="#news" class="section-more">更多新闻 <span>→</span></a></div>
           <article class="lead-story">
-            <a class="lead-story__media open-evidence" href="#news" data-evidence="sports"><img src="assets/photos/sports.jpg" alt="学校操场" draggable="false"><span class="photo-chip">校园要闻</span><span class="media-zoom">查看大图</span></a>
+            <a class="lead-story__media open-evidence" href="#news" data-evidence="sports"><img src="assets/photos/sports.webp" alt="学校操场" draggable="false" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low"><span class="photo-chip">校园要闻</span><span class="media-zoom">查看大图</span></a>
             <div class="lead-story__copy"><time datetime="2019-09-17">2019-09-17</time><h3><a href="#news">第41届秋季田径运动会报名启动：10月12日，田径场见</a></h3><p>各班报名截止9月24日。开幕式、趣味项目和教师接力赛的筹备工作已经启动。</p></div>
           </article>
           <div class="news-pair">
-            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="corridor"><img src="assets/photos/corridor.jpg" alt="放学后的教学楼走廊" draggable="false"></a><div class="news-mini__copy"><time datetime="2019-09-17">2019-09-17</time><h4><a href="#news">学生社团招新周启动：26个社团等你加入</a></h4><p>广播站、文学社、篮球社、机器人社……总有一个适合你。</p></div></article>
-            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="library"><img src="assets/photos/library.jpg" alt="学校图书馆" draggable="false"></a><div class="news-mini__copy"><time datetime="2019-09-16">2019-09-16</time><h4><a href="#news">图书馆九月新书上架：126册新书与一张靠窗的桌子</a></h4><p>《乡土中国》《平凡的世界》《时间简史》……欢迎师生借阅。</p></div></article>
+            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="corridor"><img src="assets/photos/corridor.webp" alt="放学后的教学楼走廊" draggable="false" width="1600" height="1330" loading="lazy" decoding="async" fetchpriority="low"></a><div class="news-mini__copy"><time datetime="2019-09-17">2019-09-17</time><h4><a href="#news">学生社团招新周启动：26个社团等你加入</a></h4><p>广播站、文学社、篮球社、机器人社……总有一个适合你。</p></div></article>
+            <article class="news-mini"><a class="news-mini__media open-evidence" href="#news" data-evidence="library"><img src="assets/photos/library.webp" alt="学校图书馆" draggable="false" width="1600" height="1067" loading="lazy" decoding="async" fetchpriority="low"></a><div class="news-mini__copy"><time datetime="2019-09-16">2019-09-16</time><h4><a href="#news">图书馆九月新书上架：126册新书与一张靠窗的桌子</a></h4><p>《乡土中国》《平凡的世界》《时间简史》……欢迎师生借阅。</p></div></article>
           </div>
         </div>
         <aside class="home-main__right">
@@ -222,11 +230,11 @@
             </ol>
           </article>
           <figure class="life-photo life-photo--library">
-            <img src="assets/photos/running.jpg" alt="学生跑操" draggable="false">
+            <img src="assets/photos/running.webp" alt="学生跑操" draggable="false" width="1600" height="798" loading="lazy" decoding="async" fetchpriority="low">
             <figcaption><span>跑操 · 大课间</span><p>口号要响亮，步伐要整齐。班主任跟在队伍最后。</p></figcaption>
           </figure>
           <figure class="life-photo life-photo--sports">
-            <img src="assets/photos/empty-classroom-b.jpg" alt="午后的教室" draggable="false">
+            <img src="assets/photos/empty-classroom-b.webp" alt="午后的教室" draggable="false" width="1600" height="1068" loading="lazy" decoding="async" fetchpriority="low">
             <figcaption><span>教室 · 午后</span><p>午休结束后，教室重新安静下来，桌上只剩摊开的书。</p></figcaption>
           </figure>
           <article class="life-panel life-panel--clubs">
@@ -267,7 +275,7 @@
 
       <section class="page-section page-news" id="news" data-section="news" data-label="校园新闻">
         <div class="page-banner">
-          <div class="page-banner__bg"><img src="assets/photos/corridor.jpg" alt="" draggable="false"></div>
+          <div class="page-banner__bg"><img src="assets/photos/corridor.webp" alt="" draggable="false" width="1600" height="1330" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="wrap page-banner__inner">
             <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>校园新闻</span><span class="crumb-extra">&gt; 2019-09-17</span></nav>
             <div class="page-banner__title"><p>SCHOOL NEWS</p><h2 id="newsPageTitle">校园新闻</h2></div>
@@ -283,7 +291,7 @@
                 <div class="article-meta"><span>发布：教务处</span><span>2019-09-17</span><span>阅读：<b data-article-read>2037</b></span><span class="article-source">来源：校园电视台</span></div>
               </header>
               <figure class="article-figure">
-                <button class="article-photo open-evidence" type="button" data-evidence="chairs" aria-label="查看课堂照片大图"><img src="assets/photos/chairs-stacked.jpg" alt="高三（2）班教室" draggable="false" id="newsArticleImage"><span class="photo-chip">教室现场</span><span class="media-zoom">点击查看大图</span></button>
+                <button class="article-photo open-evidence" type="button" data-evidence="chairs" aria-label="查看课堂照片大图"><img src="assets/photos/chairs-stacked.webp" alt="高三（2）班教室" draggable="false" id="newsArticleImage" width="1600" height="1067" loading="lazy" decoding="async" fetchpriority="low"><span class="photo-chip">教室现场</span><span class="media-zoom">点击查看大图</span></button>
                 <figcaption id="articlePhotoCaption">高三（2）班教室 / 摄于 2019-09-17 17:41</figcaption>
               </figure>
               <div class="article-copy" id="articleCopy">
@@ -306,8 +314,8 @@
           <section class="news-more">
             <div class="section-head"><div class="section-head__title"><span class="section-mark"></span><h2>更多校园新闻</h2><em>MORE</em></div></div>
             <div class="news-more__grid">
-              <article class="news-card"><div class="news-card__img"><img src="assets/photos/sports.jpg" alt="学校操场" draggable="false"><time>2019-09-17</time></div><h3><a href="#news">第41届秋季田径运动会报名工作启动</a></h3><p>10月12日—13日，学校田径场。各班报名截止9月24日。</p></article>
-              <article class="news-card"><div class="news-card__img"><img src="assets/photos/library.jpg" alt="学校图书馆" draggable="false"><time>2019-09-16</time></div><h3><a href="#news">图书馆九月新书上架：126册新书与一张靠窗的桌子</a></h3><p>《乡土中国》《平凡的世界》《时间简史》……欢迎师生借阅。</p></article>
+              <article class="news-card"><div class="news-card__img"><img src="assets/photos/sports.webp" alt="学校操场" draggable="false" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low"><time>2019-09-17</time></div><h3><a href="#news">第41届秋季田径运动会报名工作启动</a></h3><p>10月12日—13日，学校田径场。各班报名截止9月24日。</p></article>
+              <article class="news-card"><div class="news-card__img"><img src="assets/photos/library.webp" alt="学校图书馆" draggable="false" width="1600" height="1067" loading="lazy" decoding="async" fetchpriority="low"><time>2019-09-16</time></div><h3><a href="#news">图书馆九月新书上架：126册新书与一张靠窗的桌子</a></h3><p>《乡土中国》《平凡的世界》《时间简史》……欢迎师生借阅。</p></article>
               <article class="news-card news-card--note"><div class="news-card__note"><span>校园服务 · 食堂</span><strong>二楼新窗口</strong><time>2019-09-15</time></div><h3><a href="#news">校园食堂二楼新窗口试营业</a></h3><p>番茄牛腩面、番茄鸡蛋面、馄饨，试营业首日供应 600 份。</p></article>
               <article class="news-card news-card--note news-card--note-light"><div class="news-card__note"><span>学生活动 · 社团</span><strong>26 个社团</strong><time>2019-09-17</time></div><h3><a href="#news">学生社团招新周启动：26个社团等你加入</a></h3><p>广播站、文学社、篮球社、机器人社……总有一个适合你。</p></article>
             </div>
@@ -318,7 +326,7 @@
 
       <section class="page-section page-notices" id="notices" data-section="notices" data-label="通知公告">
         <div class="page-banner page-banner--notice">
-          <div class="page-banner__bg"><img src="assets/photos/morning-reading.jpg" alt="" draggable="false"></div>
+          <div class="page-banner__bg"><img src="assets/photos/morning-reading.webp" alt="" draggable="false" width="1600" height="790" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="wrap page-banner__inner">
             <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>通知公告</span><span class="crumb-extra">&gt; 全部</span></nav>
             <div class="page-banner__title"><p>NOTICE &amp; ANNOUNCEMENT</p><h2 id="noticePageTitle">通知公告</h2></div>
@@ -386,7 +394,7 @@
 
       <section class="page-section page-campus" id="campus" data-section="campus" data-label="校园影像">
         <div class="page-banner page-banner--campus">
-          <div class="page-banner__bg"><img src="assets/photos/running.jpg" alt="" draggable="false"></div>
+          <div class="page-banner__bg"><img src="assets/photos/running.webp" alt="" draggable="false" width="1600" height="798" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="wrap page-banner__inner">
             <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span id="campusCrumb">校园影像</span><span class="crumb-extra">&gt; 影像资料</span></nav>
             <div class="page-banner__title"><p id="campusBannerKicker">CAMPUS IN FRAME</p><h2 id="campusPageTitle">校园影像</h2></div>
@@ -402,8 +410,8 @@
             <div><time>21:30</time><strong>放学</strong><p>校门口的路灯亮着，广播站放最后一首歌。</p></div>
           </div>
           <div class="memory-strip" id="campusGallery">
-            <button class="memory-card open-evidence" type="button" data-evidence="chairs"><img src="assets/photos/chairs-stacked.jpg" alt="放学后的教室" draggable="false"><span>教室 · 放学后</span></button>
-            <button class="memory-card open-evidence" type="button" data-evidence="emptyRoom"><img src="assets/photos/empty-classroom-b.jpg" alt="午后的空教室" draggable="false"><span>教室 · 午后</span></button>
+            <button class="memory-card open-evidence" type="button" data-evidence="chairs"><img src="assets/photos/chairs-stacked.webp" alt="放学后的教室" draggable="false" width="1600" height="1067" loading="lazy" decoding="async" fetchpriority="low"><span>教室 · 放学后</span></button>
+            <button class="memory-card open-evidence" type="button" data-evidence="emptyRoom"><img src="assets/photos/empty-classroom-b.webp" alt="午后的空教室" draggable="false" width="1600" height="1068" loading="lazy" decoding="async" fetchpriority="low"><span>教室 · 午后</span></button>
           </div>
           <div class="gaze-alert" id="gazeAlert" hidden>
             <span class="gaze-alert__mark">02</span>
@@ -412,7 +420,7 @@
           <div class="feed-wall feed-wall--single" id="feedWall">
             <button class="feed feed--single open-evidence" type="button" data-evidence="cctv" aria-label="查看高三（2）班监控画面">
               <div class="feed__screen">
-                <img src="assets/photos/hero-classroom.jpg" alt="高三（2）班教室监控画面" draggable="false">
+                <img src="assets/photos/hero-classroom.webp" alt="高三（2）班教室监控画面" draggable="false" width="1600" height="1149" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="feed__scan"></span><span class="feed__vig"></span>
                 <span class="feed__id">CAM 02</span><span class="feed__time">2019-09-17 17:41:09</span>
                 <span class="feed__rec"><i></i> REC</span><span class="feed__mode">实时画面</span><span class="feed__target" aria-hidden="true"></span><span class="feed__click">点击查看原始帧</span>
@@ -445,7 +453,7 @@
 
       <section class="page-section page-archive" id="history" data-section="history" data-label="学校概况">
         <div class="page-banner page-banner--history">
-          <div class="page-banner__bg"><img src="assets/photos/corridor-lockers.jpg" alt="" draggable="false"></div>
+          <div class="page-banner__bg"><img src="assets/photos/corridor-lockers.webp" alt="" draggable="false" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="wrap page-banner__inner">
             <nav class="breadcrumb" aria-label="面包屑"><a href="#home">首页</a><span>&gt;</span><span>学校概况</span><span class="crumb-extra">&gt; 校史与校园生活</span></nav>
             <div class="page-banner__title"><p>ABOUT LINJIANG NO.1</p><h2>学校概况</h2></div>
@@ -490,7 +498,7 @@
               <p>在此期间，学校课堂抬头率连续三年保持全市最低。2019年9月17日，高三（2）班通过“零抬头示范班”验收。</p>
               <div class="history-signature"><span>临江市第一中学</span><small>校史馆 · 2019</small></div>
             </div>
-            <figure class="archive-photo"><button class="open-evidence" type="button" data-evidence="reading" aria-label="查看高三（2）班早读照片"><img src="assets/photos/morning-reading.jpg" alt="高三（2）班早读" draggable="false"><span class="photo-chip">档案照片</span></button><figcaption>高三（2）班早读。拍摄于 2019 年 9 月 17 日 07:40。</figcaption></figure>
+            <figure class="archive-photo"><button class="open-evidence" type="button" data-evidence="reading" aria-label="查看高三（2）班早读照片"><img src="assets/photos/morning-reading.webp" alt="高三（2）班早读" draggable="false" width="1600" height="790" loading="lazy" decoding="async" fetchpriority="low"><span class="photo-chip">档案照片</span></button><figcaption>高三（2）班早读。拍摄于 2019 年 9 月 17 日 07:40。</figcaption></figure>
           </div>
           <div class="archive-honors">
             <p class="archive-honors__label">专注教育 · 主要成果</p>
@@ -542,10 +550,10 @@
       <section class="finale" id="finale" data-section="finale" data-label="高三（2）班">
         <div class="finale__sticky" id="finaleStage">
           <div class="finale__camera" id="finaleCamera">
-            <img class="finale__classroom" src="assets/photos/desk-detail.jpg" alt="高三（2）班教室课桌" draggable="false">
+            <img class="finale__classroom" src="assets/photos/desk-detail.webp" alt="高三（2）班教室课桌" draggable="false" width="1600" height="706" loading="lazy" decoding="async" fetchpriority="low">
             <div class="finale__grade"></div><div class="finale__scanlines"></div><div class="finale__static" id="finaleStatic"></div>
           </div>
-          <div class="finale__face" id="finaleFace" aria-hidden="true"><img src="assets/face.svg" alt="" draggable="false"><div class="finale__face-noise"></div></div>
+          <div class="finale__face" id="finaleFace" aria-hidden="true"><img src="assets/face.svg" alt="" draggable="false" loading="eager" decoding="async"><div class="finale__face-noise"></div></div>
           <div class="finale__chant" id="finaleChant" aria-hidden="true">
             <span>不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头</span>
             <span>不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头　不要看他　继续低头</span>
@@ -606,7 +614,7 @@
       <div class="evidence-modal__backdrop" data-close-modal></div>
       <div class="evidence-modal__panel">
         <div class="evidence-modal__head"><div><p class="evidence-modal__kicker" id="evidenceKicker">影像资料 / 校园电视台</p><h2 id="evidenceTitle">影像资料</h2></div><button class="evidence-close" id="evidenceClose" type="button" aria-label="关闭">×</button></div>
-        <div class="evidence-modal__media"><img id="evidenceImage" src="assets/photos/hero-classroom.jpg" alt=""><span class="evidence-modal__scan"></span><div class="evidence-modal__stamp" id="evidenceStamp">2019-09-17 17:41:09</div></div>
+        <div class="evidence-modal__media"><img id="evidenceImage" src="assets/photos/hero-classroom.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"><span class="evidence-modal__scan"></span><div class="evidence-modal__stamp" id="evidenceStamp">2019-09-17 17:41:09</div></div>
         <div class="evidence-modal__foot"><p id="evidenceCaption">拍摄于 2019 年 9 月 17 日。</p><p id="evidenceMeta">档案编号：LJYZ-PH-0117</p></div>
       </div>
     </div>

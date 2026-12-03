@@ -1285,63 +1285,63 @@
      ------------------------------------------------------- */
   const evidenceData = {
     classroom: {
-      image: "assets/photos/hero-classroom.jpg",
+      image: "assets/photos/hero-classroom.webp",
       title: "高三（2）班 · 晚自习",
       kicker: "档案照片 / 校园电视台",
       caption: "拍摄于 2019-09-17 17:41。系统记录应到41人，画面中可见40人。",
       meta: "档案编号：LJYZ-PH-20190917-41"
     },
     corridor: {
-      image: "assets/photos/corridor.jpg",
+      image: "assets/photos/corridor.webp",
       title: "教学楼走廊 · 放学后",
       kicker: "校园影像 / 2019-09-17",
       caption: "拍摄于 2019 年 9 月 17 日 17:32。走廊内没有学生。",
       meta: "档案编号：LJYZ-PH-20190917-32"
     },
     desks: {
-      image: "assets/photos/desk-detail.jpg",
+      image: "assets/photos/desk-detail.webp",
       title: "高三（2）班 · 最后一排",
       kicker: "档案照片 / 校园电视台",
       caption: "座位表：最后一排靠窗为陆陈浩。拍摄时桌面为空。",
       meta: "档案编号：LJYZ-PH-20190917-41B"
     },
     chairs: {
-      image: "assets/photos/chairs-stacked.jpg",
+      image: "assets/photos/chairs-stacked.webp",
       title: "高三（2）班 · 晚自习前",
       kicker: "档案照片 / 校园电视台",
       caption: "拍摄于 2019-09-17 17:41。椅子倒扣在桌面上，教室里没有人。",
       meta: "档案编号：LJYZ-PH-20190917-40"
     },
     emptyRoom: {
-      image: "assets/photos/empty-classroom-b.jpg",
+      image: "assets/photos/empty-classroom-b.webp",
       title: "教室 · 午后",
       kicker: "校园影像 / 校园电视台",
       caption: "拍摄于 2019 年 9 月 16 日。午休结束后，教室里还没有人回来。",
       meta: "档案编号：LJYZ-PH-20190916-27"
     },
     reading: {
-      image: "assets/photos/morning-reading.jpg",
+      image: "assets/photos/morning-reading.webp",
       title: "高三（2）班 · 早读",
       kicker: "档案照片 / 校园电视台",
       caption: "拍摄于 2019-09-17 07:40。全校统一站立早读，声音要盖过隔壁班。",
       meta: "档案编号：LJYZ-PH-20190917-0740"
     },
     library: {
-      image: "assets/photos/library.jpg",
+      image: "assets/photos/library.webp",
       title: "图书馆 · 午后",
       kicker: "校园影像 / 校园电视台",
       caption: "拍摄于 2019 年 9 月 16 日。九月新书上架，靠窗的位置已经坐满。",
       meta: "档案编号：LJYZ-PH-20190916-12"
     },
     sports: {
-      image: "assets/photos/sports.jpg",
+      image: "assets/photos/sports.webp",
       title: "操场 · 放学后",
       kicker: "校园影像 / 校园电视台",
       caption: "拍摄于 2019 年 9 月 17 日。第41届秋季运动会的报名表贴在体育组门口。",
       meta: "档案编号：LJYZ-PH-20190917-08"
     },
     cctv: {
-      image: "assets/photos/hero-classroom.jpg",
+      image: "assets/photos/hero-classroom.webp",
       title: "CAM 02 / 高三（2）班",
       kicker: "监控回放 / 校园网内部存档",
       caption: "2019-09-17 17:41:09。原始录像已损坏，仅保留一帧静帧。系统记录与画面不一致。",
@@ -1367,7 +1367,7 @@
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     if (modalImage) {
-      modalImage.src = image || "assets/photos/hero-classroom.jpg";
+      modalImage.src = image || "assets/photos/hero-classroom.webp";
       modalImage.alt = title || "影像资料";
     }
     setText(modalKicker, kicker || "影像资料 / 校园电视台");
