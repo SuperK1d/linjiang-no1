@@ -34,7 +34,6 @@
     campusWatch: false,
     secondGaze: false,
     historyDeep: false,
-    finaleHint: false,
     finalePhase: -1,
     finaleFlash: false
   };
@@ -941,10 +940,20 @@
   function updateFinale() {
     if (!finale || state.endingTriggered) return;
     const p = stickyProgress(finale);
+    const playback = clamp(p, 0, 1);
     const guideFill = $("#finaleGuideFill");
-    const guidePct = $("#finaleGuidePct");
-    if (guideFill) guideFill.style.width = `${clamp(p, 0, 1) * 100}%`;
-    if (guidePct) setText(guidePct, `${Math.round(clamp(p, 0, 1) * 100)}%`);
+    const guideTime = $("#finaleGuideTime");
+    if (guideFill) guideFill.style.width = `${playback * 100}%`;
+    if (guideTime) {
+      const elapsed = Math.min(41, Math.floor(playback * 41));
+      setText(guideTime, `00:${String(elapsed).padStart(2, "0")}`);
+    }
+    const camera = $("#finaleCamera");
+    if (camera && !prefersReducedMotion) {
+      camera.style.setProperty("--cam-scale", (1 + playback * 0.06).toFixed(4));
+      camera.style.setProperty("--cam-x", `${((playback - 0.5) * 1.2).toFixed(3)}%`);
+      camera.style.setProperty("--cam-y", `${(playback * 0.8).toFixed(3)}%`);
+    }
     let phase = 0;
     if (p >= 0.72) phase = 4;
     else if (p >= 0.54) phase = 3;
@@ -1136,14 +1145,6 @@
     if (active === "finale" && !flags.enteredDeep) {
       flags.enteredDeep = true;
       clearToasts();
-    }
-    if (active === "finale" && !flags.finaleHint) {
-      flags.finaleHint = true;
-      window.setTimeout(() => {
-        if (state.activeSection === "finale" && flags.finalePhase < 4) {
-          queueToast("继续向下滚动。画面还没有结束。", 4600);
-        }
-      }, 350);
     }
 
     updateFinale();
